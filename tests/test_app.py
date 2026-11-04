@@ -238,6 +238,28 @@ class AppTests(unittest.TestCase):
         self.assertEqual(self.bob.request("/api/start", {"mode": "review_all"})[0], 400)
         self.assertEqual(self.bob.request("/api/practice/" + review["id"])[0], 404)
 
+    def test_review_all_incorrect_answer_enters_mistake_review(self):
+        practice = self.start(self.alice)
+        question, other = practice["questions"][:2]
+        self.answer(self.alice, practice, question)
+        self.answer(self.alice, practice, other)
+        self.assertEqual(self.alice.get("me")["mistakes"], 0)
+
+        review = self.start(self.alice, mode="review_all")
+        result = self.answer(self.alice, review, question, False)
+        self.assertFalse(result["completed"])
+        self.assertEqual(self.alice.get("me")["mistakes"], 1)
+        # Exploring another choice cannot undo the saved mistake.
+        self.answer(self.alice, review, question, True)
+        mistakes = self.start(self.alice, mode="review")
+        self.assertEqual([q["id"] for q in mistakes["questions"]], [question["id"]])
+        self.assertIsNone(mistakes["questions"][0]["answer"])
+        self.assertEqual(self.bob.get("me")["mistakes"], 0)
+
+        self.answer(self.alice, mistakes, question)
+        self.assertEqual(self.alice.get("me")["mistakes"], 0)
+        self.assertEqual(self.alice.request("/api/start", {"mode": "review"})[0], 400)
+
     def test_review_all_random_samples_are_unique_and_capped_at_twenty(self):
         first = self.start(self.alice)
         self.finish(self.alice, first)
