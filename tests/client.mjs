@@ -65,7 +65,7 @@ const document = {
 
 const unit = {id: 1, title: 'Perfekt mit haben', stage: 'A2', completed: false, started: false, available: true, answered: 0, best: null, total: 20,
   goal_de: 'Beschreibe abgeschlossene Handlungen.', goal_en: 'Describe completed actions.', example: 'Ich habe gearbeitet.', vocabulary: [{id: 'V0005', term: 'aber', note: ''}]};
-const fixtureDashboard = {user: {id: 1, name: '<img src=x onerror=alert(1)>'}, units: [unit], next_unit: 1, completed: 0, prepared: 170, syllabus_total: 170, attempts: 0, correct: 0, mistakes: 0, active_review: null};
+const fixtureDashboard = {user: {id: 1, name: '<img src=x onerror=alert(1)>'}, units: [unit], next_unit: 1, completed: 0, prepared: 170, syllabus_total: 170, attempts: 0, correct: 0, mistakes: 0, active_review: null, answered_questions: 0, active_review_all: null};
 const fixturePractice = {id: 'test-run', mode: 'unit', unit, completed: false, questions: [1, 2].map(i => ({
   id: 'q' + i, unit_id: 1, instruction: 'Complete the sentence.', prompt: i === 1 ? 'Ich ___ gearbeitet.' : 'Ich ___ gelernt.',
   translation_en: i === 1 ? 'I ___ worked.' : 'I ___ studied. <img src=x onerror=alert(1)>',
@@ -114,6 +114,8 @@ assert.match(html, /&lt;img src=x onerror=alert\(1\)&gt;/);
 assert.doesNotMatch(html, /<img src=x/);
 assert.doesNotMatch(html, /style="/);
 assert.match(html, /170 units ready to explore/); // The server CSP disallows inline styles.
+assert.match(html, /href="#\/review">Review mistakes/);
+assert.match(html, /href="#\/review-all">Review all/);
 
 run("location.hash = '#/unit/1'");
 await run('route()');
@@ -220,6 +222,24 @@ await run('route()');
 assert.match(html, /No missed questions waiting/);
 run('dashboard.mistakes = 3; reviewPage()');
 assert.ok(document.querySelector('#begin-review'));
+await document.querySelector('#begin-review').trigger();
+assert.equal(calls.at(-1).body.mode, 'review');
+
+run("location.hash = '#/review-all'");
+await run('route()');
+assert.match(html, /Answer some questions to build your review pool/);
+assert.equal(document.querySelector('#begin-review'), null);
+run('dashboard.answered_questions = 2; reviewPage("review_all")');
+assert.match(html, /random mix of up to 20 previously answered questions/);
+await document.querySelector('#begin-review').trigger();
+assert.equal(calls.at(-1).body.mode, 'review_all');
+assert.equal(run('location.hash'), '#/practice/test-run');
+run('dashboard.active_review_all = "saved-all"; reviewPage("review_all")');
+assert.match(html, /Continue your saved review/);
+assert.match(html, /Continue review/);
+run('reviewPage()');
+assert.doesNotMatch(html, /Continue your saved review/);
+run('dashboard.active_review_all = null');
 
 run("location.hash = '#/profiles'");
 await run('route()');
@@ -263,6 +283,28 @@ assert.match(document.querySelector('#tutorial-content').innerHTML, /Tutorial 2/
 assert.equal(document.querySelector('#tutorial-dialog').open, true);
 await document.querySelector('#close-tutorial').trigger();
 assert.equal(run('practice.questions[1].answer'), null);
+
+// Review all uses the same question tools and results, with its own return route.
+run('practice.mode = "review_all"; renderPractice()');
+assert.match(html, /All questions review/);
+assert.match(html, /href="#\/review-all">← Save & leave/);
+assert.match(html, /href="#\/review-all" class="nav-link active" aria-current="page"/);
+await document.querySelector('[data-tutorial="2"]').trigger();
+assert.match(document.querySelector('#tutorial-content').innerHTML, /Tutorial 2/);
+await document.querySelector('#close-tutorial').trigger();
+await document.querySelector('[data-choice="0"]').trigger();
+assert.match(html, /That’s correct/);
+await document.querySelector('#explain').trigger();
+assert.match(html, /Arbeiten uses haben/);
+await document.querySelector('#next-question').trigger();
+assert.equal(run('questionIndex'), 0); // Return to the unanswered question before results.
+await document.querySelector('[data-choice="1"]').trigger();
+await document.querySelector('#next-question').trigger();
+await document.querySelector('#next-question').trigger();
+assert.match(html, /REVIEW COMPLETE/);
+assert.doesNotMatch(html, /UNIT .* COMPLETE/);
+assert.match(html, /href="#\/review-all">Review all/);
+run('questionIndex = 1; renderPractice()');
 
 // Closing a loading tutorial or changing routes cannot reopen an old dialog.
 let release;

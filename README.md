@@ -1,7 +1,7 @@
 # Schritt · German B1 practice
 
 A small, offline web app for a shared Linux machine and devices on a trusted WLAN.
-Separate learner profiles, saved progress, grammar practice, and random mistake review.
+Separate learner profiles, saved progress, grammar practice, and random reviews of mistakes or all previously answered questions.
 
 For a Linux installation that starts automatically on reboot, see the [Linux installation and maintenance guide](docs/linux-installation.md). It includes shell scripts for installation, updates from Git or local edits, curriculum rebuilds, service control, and database backup/restore. Run these as your normal user; they request `sudo` only where needed.
 
@@ -39,6 +39,7 @@ The default database is `instance/practice.sqlite3`, relative to the app directo
 - Answer all 20 questions to complete a unit and unlock the next, regardless of score. No invented exam pass mark.
 - **My units** lists started and completed units with brief titles. Open a completed unit to retake it. Previous attempt history and the best completed score remain saved.
 - **Review mistakes** selects a random set of up to 20 questions whose latest recorded attempt was incorrect. A correct first choice in a later review or retake clears that question from the review list. Interrupted reviews resume their original selection.
+- **Review all** selects a random set of up to 20 distinct previously answered questions, whether correct or incorrect, including answers from unfinished units. Both review buttons appear on the home page and in navigation. Each review type saves and resumes its own selection; finishing one lets you start a fresh random mix. Answers update accuracy and the mistake list as usual, while unit completion and best scores come from unit attempts.
 - Home accuracy includes first choices across unit attempts, retakes, and reviews. A unit's best score includes completed unit attempts only.
 
 All **170 units and 2,050 assigned vocabulary entries** are bundled in `data/syllabus.json`. All units now have practice questions and unlock sequentially. The full syllabus is visible under **My units → Full syllabus**. Vocabulary entries preserve the syllabus wording and notes, rather than inventing dictionary definitions.

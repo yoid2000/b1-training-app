@@ -110,32 +110,41 @@ class Store:
         """, (user["id"],)).fetchone()
         mistakes = db.execute("SELECT COUNT(*) FROM question_state WHERE user_id=? AND correct=0",
                               (user["id"],)).fetchone()[0]
+        answered_questions = db.execute("SELECT COUNT(*) FROM question_state WHERE user_id=?",
+                                        (user["id"],)).fetchone()[0]
         active_review = db.execute("""
             SELECT id FROM practice WHERE user_id=? AND mode='review' AND completed_at IS NULL
+            ORDER BY rowid DESC LIMIT 1
+        """, (user["id"],)).fetchone()
+        active_review_all = db.execute("""
+            SELECT id FROM practice WHERE user_id=? AND mode='review_all' AND completed_at IS NULL
             ORDER BY rowid DESC LIMIT 1
         """, (user["id"],)).fetchone()
         return {"user": dict(user), "units": units, "next_unit": next_id,
                 "completed": len(completed), "prepared": len(QUESTION_BANK), "syllabus_total": len(UNITS),
                 "attempts": stats["attempts"], "correct": stats["correct"], "mistakes": mistakes,
-                "active_review": active_review["id"] if active_review else None}
+                "active_review": active_review["id"] if active_review else None,
+                "answered_questions": answered_questions,
+                "active_review_all": active_review_all["id"] if active_review_all else None}
 
     def start(self, db, user, body):
         # Serialize starts and answers so concurrent browser tabs cannot duplicate a run.
         db.execute("BEGIN IMMEDIATE")
         mode = body.get("mode", "unit")
-        if mode == "review":
+        if mode in ("review", "review_all"):
             existing = db.execute("""
-                SELECT id FROM practice WHERE user_id=? AND mode='review' AND completed_at IS NULL
+                SELECT id FROM practice WHERE user_id=? AND mode=? AND completed_at IS NULL
                 ORDER BY rowid DESC LIMIT 1
-            """, (user["id"],)).fetchone()
+            """, (user["id"], mode)).fetchone()
             if existing:
                 return {"id": existing["id"]}
             ids = [r[0] for r in db.execute("""
-                SELECT question_id FROM question_state WHERE user_id=? AND correct=0
+                SELECT question_id FROM question_state WHERE user_id=? AND (?='review_all' OR correct=0)
                 ORDER BY RANDOM() LIMIT 20
-            """, (user["id"],))]
+            """, (user["id"], mode))]
             if not ids:
-                raise AppError("No mistakes to review yet.")
+                raise AppError("No answered questions to review yet." if mode == "review_all"
+                               else "No mistakes to review yet.")
             unit_id = None
         elif mode == "unit":
             unit_id = body.get("unit_id")

@@ -189,6 +189,77 @@ class AppTests(unittest.TestCase):
         self.assertEqual(self.alice.get("me")["user"]["name"], "Bob")
         self.assertEqual(another_device.get("me")["user"]["name"], "Alice")
 
+    def test_review_all_includes_answered_questions_and_resumes_independently(self):
+        practice = self.start(self.alice)
+        correct, missed, unseen = practice["questions"][:3]
+        self.answer(self.alice, practice, correct)
+        self.answer(self.alice, practice, missed, False)
+        mistakes = self.start(self.alice, mode="review")
+        review = self.start(self.alice, mode="review_all")
+        self.assertEqual(review["mode"], "review_all")
+        self.assertIsNone(review["unit"])
+        self.assertEqual({q["id"] for q in review["questions"]}, {correct["id"], missed["id"]})
+        self.assertTrue(all(q["answer"] is None and "correct_index" not in q for q in review["questions"]))
+        self.assertTrue(all(q["translation_en"] for q in review["questions"]))
+        self.assertEqual([q["id"] for q in mistakes["questions"]], [missed["id"]])
+        summary = self.alice.get("me")
+        self.assertEqual(summary["answered_questions"], 2)
+        self.assertEqual(summary["active_review"], mistakes["id"])
+        self.assertEqual(summary["active_review_all"], review["id"])
+
+        # A review's selection survives new answers, database reopening and another device.
+        self.answer(self.alice, practice, unseen)
+        self.answer(self.alice, review, correct, False)
+        self.answer(self.alice, review, correct, True)  # The first choice stays saved.
+        another_device = Client(self.base)
+        another_device.post("select-user", {"user_id": summary["user"]["id"]})
+        resumed = self.start(another_device, mode="review_all")
+        self.assertEqual(resumed["id"], review["id"])
+        self.assertEqual([q["id"] for q in resumed["questions"]], [q["id"] for q in review["questions"]])
+        saved = next(q for q in resumed["questions"] if q["id"] == correct["id"])
+        self.assertFalse(saved["answer"]["correct"])
+        self.assertEqual(self.start(self.alice, mode="review")["id"], mistakes["id"])
+        with Store(self.database).connect() as db:
+            user = db.execute("SELECT id,name FROM users WHERE name='Alice'").fetchone()
+            self.assertEqual(Store(self.database).dashboard(db, user)["active_review_all"], review["id"])
+
+        self.answer(self.alice, review, missed)
+        self.assertTrue(self.alice.get("practice/" + review["id"])["completed"])
+        summary = self.alice.get("me")
+        self.assertIsNone(summary["active_review_all"])
+        self.assertEqual((summary["answered_questions"], summary["attempts"], summary["mistakes"]), (3, 5, 1))
+        self.assertEqual(summary["completed"], 0)
+        self.assertIsNone(summary["units"][0]["best"])
+        fresh = self.start(self.alice, mode="review_all")
+        self.assertNotEqual(fresh["id"], review["id"])
+        self.assertEqual({q["id"] for q in fresh["questions"]}, {correct["id"], missed["id"], unseen["id"]})
+        self.assertEqual(self.bob.get("me")["answered_questions"], 0)
+        self.assertIsNone(self.bob.get("me")["active_review_all"])
+        self.assertEqual(self.bob.request("/api/start", {"mode": "review_all"})[0], 400)
+        self.assertEqual(self.bob.request("/api/practice/" + review["id"])[0], 404)
+
+    def test_review_all_random_samples_are_unique_and_capped_at_twenty(self):
+        first = self.start(self.alice)
+        self.finish(self.alice, first)
+        second = self.start(self.alice, 2)
+        self.finish(self.alice, second)
+        eligible = {q["id"] for q in first["questions"] + second["questions"]}
+        selections = []
+        for _ in range(3):
+            review = self.start(self.alice, mode="review_all")
+            ids = tuple(q["id"] for q in review["questions"])
+            self.assertEqual(len(ids), 20)
+            self.assertEqual(len(set(ids)), 20)
+            self.assertTrue(set(ids).issubset(eligible))
+            selections.append(ids)
+            self.finish(self.alice, review)
+        self.assertGreater(len({frozenset(ids) for ids in selections}), 1)
+        self.assertTrue(any(list(ids) != sorted(ids) for ids in selections))
+        summary = self.alice.get("me")
+        self.assertEqual(summary["answered_questions"], 40)
+        self.assertEqual(summary["completed"], 2)
+        self.assertEqual(summary["units"][0]["best"], 20)
+
     def test_concurrent_starts_and_answers(self):
         user_id = self.alice.get("me")["user"]["id"]
         clients = [Client(self.base) for _ in range(8)]
@@ -202,6 +273,9 @@ class AppTests(unittest.TestCase):
             results = list(pool.map(lambda client: self.answer(client, practice, practice["questions"][0]), clients))
         self.assertEqual(sum(r["saved"] for r in results), 1)
         self.assertEqual(self.alice.get("me")["attempts"], 1)
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            reviews = list(pool.map(lambda client: client.post("start", {"mode": "review_all"}), clients))
+        self.assertEqual(len({p["id"] for p in reviews}), 1)
 
     def test_validation_request_protection_and_static_routes(self):
         anon = Client(self.base)
@@ -213,6 +287,7 @@ class AppTests(unittest.TestCase):
             self.assertEqual(self.alice.request("/api/start", {"unit_id": unit})[0], 404)
         self.assertEqual(self.alice.request("/api/start", {"mode": "unknown"})[0], 400)
         self.assertEqual(self.alice.request("/api/start", {"mode": "review"})[0], 400)
+        self.assertEqual(self.alice.request("/api/start", {"mode": "review_all"})[0], 400)
         self.assertEqual(self.alice.request("/api/users", {"name": "Mallory"}, headers={"Origin": "http://evil.example"})[0], 403)
         self.assertEqual(self.alice.request("/api/users", {"name": "Mallory"}, headers={"Sec-Fetch-Site": "cross-site"})[0], 403)
         self.assertEqual(self.alice.request("/api/start", method="POST")[0], 415)
