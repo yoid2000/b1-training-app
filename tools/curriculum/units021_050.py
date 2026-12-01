@@ -1,50 +1,50 @@
-from .core import gaps, meanings, explicit, clauses, LESSONS, question
+from .core import gaps, meanings, explicit, clauses, LESSONS, NOUN_TYPES, question
 
 gaps(21, 'den|dem|der|das|die|einen|einem|einer', """
-Wir gehen durch ___ Park. (bestimmter Artikel)|den
-Sie kauft Blumen für ___ Nachbarin. (bestimmter Artikel)|die
-Ohne ___ Führerschein darf er nicht fahren. (bestimmter Artikel)|den
-Der Ball fliegt gegen ___ Fenster. (bestimmter Artikel)|das
-Wir laufen um ___ Gebäude. (bestimmter Artikel)|das
-Das Geschenk ist für ___ Kollegen. (unbestimmter Artikel)|einen
-Sie fährt gegen ___ Baum.|den
-Er kommt ohne ___ Tasche. (bestimmter Artikel)|die
-Wir gehen durch ___ Tunnel. (bestimmter Artikel)|den
-Das ist für ___ Kind. (bestimmter Artikel)|das
-Die Sitzung dauert bis ___ nächsten Freitag. (bestimmter Artikel)|den
-Sie kämpfen gegen ___ Lärm. (bestimmter Artikel)|den
-Er geht ohne ___ Mantel hinaus. (unbestimmter Artikel)|einen
-Wir sitzen um ___ Tisch. (bestimmter Artikel)|den
-Die Reise führt durch ___ Schweiz. (bestimmter Artikel)|die
-Ich bezahle für ___ Kaffee. (bestimmter Artikel)|den
-Das Auto fährt gegen ___ Mauer. (unbestimmter Artikel)|eine|Gegen requires accusative; feminine eine remains eine.
-Die Gruppe geht um ___ See. (bestimmter Artikel)|den
-Ohne ___ Genehmigung geht es nicht. (bestimmter Artikel)|die
-Wir brauchen Zeit für ___ Gespräch. (bestimmter Artikel)|das
-""", "The preposition in this sentence requires accusative; '{answer}' matches the given noun's gender.")
+Wir gehen durch ___ Park. (bestimmter Artikel)|den|The preposition 'durch' takes the accusative. 'der Park' is masculine singular, so the definite article is 'den'.
+Sie kauft Blumen für ___ Nachbarin. (bestimmter Artikel)|die|The preposition 'für' takes the accusative. 'die Nachbarin' is feminine singular, so the definite article is 'die'.
+Ohne ___ Führerschein darf er nicht fahren. (bestimmter Artikel)|den|The preposition 'ohne' takes the accusative. 'der Führerschein' is masculine singular, so the definite article is 'den'.
+Der Ball fliegt gegen ___ Fenster. (bestimmter Artikel)|das|The preposition 'gegen' takes the accusative. 'das Fenster' is neuter singular, so the definite article is 'das'.
+Wir laufen um ___ Gebäude. (bestimmter Artikel)|das|The preposition 'um' takes the accusative. 'das Gebäude' is neuter singular, so the definite article is 'das'.
+Das Geschenk ist für ___ Kollegen. (unbestimmter Artikel)|einen|The preposition 'für' takes the accusative. 'der Kollege' is masculine singular, so the indefinite article is 'einen'.
+Sie fährt gegen ___ Baum.|den|The preposition 'gegen' takes the accusative. 'der Baum' is masculine singular, so the definite article is 'den'.
+Er kommt ohne ___ Tasche. (bestimmter Artikel)|die|The preposition 'ohne' takes the accusative. 'die Tasche' is feminine singular, so the definite article is 'die'.
+Wir gehen durch ___ Tunnel. (bestimmter Artikel)|den|The preposition 'durch' takes the accusative. 'der Tunnel' is masculine singular, so the definite article is 'den'.
+Das ist für ___ Kind. (bestimmter Artikel)|das|The preposition 'für' takes the accusative. 'das Kind' is neuter singular, so the definite article is 'das'.
+Die Sitzung dauert bis ___ nächsten Freitag. (bestimmter Artikel)|den|The time expression after 'bis' is accusative. 'der Freitag' is masculine singular, so the requested definite article is 'den'.
+Sie kämpfen gegen ___ Lärm. (bestimmter Artikel)|den|The preposition 'gegen' takes the accusative. 'der Lärm' is masculine singular, so the definite article is 'den'.
+Er geht ohne ___ Mantel hinaus. (unbestimmter Artikel)|einen|The preposition 'ohne' takes the accusative. 'der Mantel' is masculine singular, so the indefinite article is 'einen'.
+Wir sitzen um ___ Tisch. (bestimmter Artikel)|den|The preposition 'um' takes the accusative. 'der Tisch' is masculine singular, so the definite article is 'den'.
+Die Reise führt durch ___ Schweiz. (bestimmter Artikel)|die|The preposition 'durch' takes the accusative. 'die Schweiz' is feminine singular, so the definite article is 'die'.
+Ich bezahle für ___ Kaffee. (bestimmter Artikel)|den|The preposition 'für' takes the accusative. 'der Kaffee' is masculine singular, so the definite article is 'den'.
+Das Auto fährt gegen ___ Mauer. (unbestimmter Artikel)|eine|The preposition 'gegen' takes the accusative. 'die Mauer' is feminine singular, so the indefinite article is 'eine'.
+Die Gruppe geht um ___ See. (bestimmter Artikel)|den|The preposition 'um' takes the accusative. 'der See' is masculine singular, so the definite article is 'den'.
+Ohne ___ Genehmigung geht es nicht. (bestimmter Artikel)|die|The preposition 'ohne' takes the accusative. 'die Genehmigung' is feminine singular, so the definite article is 'die'.
+Wir brauchen Zeit für ___ Gespräch. (bestimmter Artikel)|das|The preposition 'für' takes the accusative. 'das Gespräch' is neuter singular, so the definite article is 'das'.
+""")
 
 gaps(22, 'dem|der|den|die|das|einem|einer|einen', """
-Sie kommt aus ___ Büro. (bestimmter Artikel)|dem
-Wir fahren mit ___ Fähre. (bestimmter Artikel)|der
-Er wohnt bei ___ Bruder.|dem
-Ich gehe zu ___ Apotheke. (bestimmter Artikel)|der
-Das Paket ist von ___ Verlag. (bestimmter Artikel)|dem
-Seit ___ Ausbildung arbeitet sie hier. (bestimmter Artikel)|der
-Außer ___ Lehrerin ist niemand da. (bestimmter Artikel)|der
-Die Bank liegt gegenüber ___ Rathaus. (bestimmter Artikel)|dem
-Nach ___ Essen gehen wir spazieren. (bestimmter Artikel)|dem
-Wir sprechen mit ___ Gästen. (bestimmter Artikel)|den
-Sie fährt zu ___ Eltern. (bestimmter Artikel)|den
-Er kommt aus ___ kleinen Dorf. (unbestimmter Artikel)|einem
-Bei ___ Prüfung war sie ruhig. (bestimmter Artikel)|der
-Das Hotel liegt ___ Bahnhof gegenüber.|dem
-Ich fahre mit ___ Freund. (unbestimmter Artikel)|einem
-Seit ___ Woche regnet es. (unbestimmter Artikel)|einer
-Von ___ Kollegen habe ich viel gelernt. (Plural; bestimmter Artikel)|den
-Nach ___ Konzert treffen wir uns. (bestimmter Artikel)|dem
-Außer ___ Kind sind alle müde.|dem
-Wir wohnen gegenüber ___ Schule. (bestimmter Artikel)|der
-""", "This preposition governs dative; '{answer}' is the matching determiner, including with gegenüber after its noun.")
+Sie kommt aus ___ Büro. (bestimmter Artikel)|dem|The preposition 'aus' takes the dative. 'das Büro' is neuter singular, so the definite article is 'dem'.
+Wir fahren mit ___ Fähre. (bestimmter Artikel)|der|The preposition 'mit' takes the dative. 'die Fähre' is feminine singular, so the definite article is 'der'.
+Er wohnt bei ___ Bruder.|dem|The preposition 'bei' takes the dative. 'der Bruder' is masculine singular, so the definite article is 'dem'.
+Ich gehe zu ___ Apotheke. (bestimmter Artikel)|der|The preposition 'zu' takes the dative. 'die Apotheke' is feminine singular, so the definite article is 'der'.
+Das Paket ist von ___ Verlag. (bestimmter Artikel)|dem|The preposition 'von' takes the dative. 'der Verlag' is masculine singular, so the definite article is 'dem'.
+Seit ___ Ausbildung arbeitet sie hier. (bestimmter Artikel)|der|The preposition 'seit' takes the dative. 'die Ausbildung' is feminine singular, so the definite article is 'der'.
+Außer ___ Lehrerin ist niemand da. (bestimmter Artikel)|der|The preposition 'außer' takes the dative. 'die Lehrerin' is feminine singular, so the definite article is 'der'.
+Die Bank liegt gegenüber ___ Rathaus. (bestimmter Artikel)|dem|The preposition 'gegenüber' takes the dative. 'das Rathaus' is neuter singular, so the definite article is 'dem'.
+Nach ___ Essen gehen wir spazieren. (bestimmter Artikel)|dem|The preposition 'nach' takes the dative. 'das Essen' is neuter singular, so the definite article is 'dem'.
+Wir sprechen mit ___ Gästen. (bestimmter Artikel)|den|The preposition 'mit' takes the dative. 'die Gäste' is plural, so the definite article is 'den'.
+Sie fährt zu ___ Eltern. (bestimmter Artikel)|den|The preposition 'zu' takes the dative. 'die Eltern' is plural, so the definite article is 'den'.
+Er kommt aus ___ kleinen Dorf. (unbestimmter Artikel)|einem|The preposition 'aus' takes the dative. 'das Dorf' is neuter singular, so the indefinite article is 'einem'.
+Bei ___ Prüfung war sie ruhig. (bestimmter Artikel)|der|The preposition 'bei' takes the dative. 'die Prüfung' is feminine singular, so the definite article is 'der'.
+Das Hotel liegt ___ Bahnhof gegenüber.|dem|The preposition 'gegenüber' takes the dative. 'der Bahnhof' is masculine singular, so the definite article is 'dem'.
+Ich fahre mit ___ Freund. (unbestimmter Artikel)|einem|The preposition 'mit' takes the dative. 'der Freund' is masculine singular, so the indefinite article is 'einem'.
+Seit ___ Woche regnet es. (unbestimmter Artikel)|einer|The preposition 'seit' takes the dative. 'die Woche' is feminine singular, so the indefinite article is 'einer'.
+Von ___ Kollegen habe ich viel gelernt. (Plural; bestimmter Artikel)|den|The preposition 'von' takes the dative. 'die Kollegen' is plural, so the definite article is 'den'.
+Nach ___ Konzert treffen wir uns. (bestimmter Artikel)|dem|The preposition 'nach' takes the dative. 'das Konzert' is neuter singular, so the definite article is 'dem'.
+Außer ___ Kind sind alle müde.|dem|The preposition 'außer' takes the dative. 'das Kind' is neuter singular, so the definite article is 'dem'.
+Wir wohnen gegenüber ___ Schule. (bestimmter Artikel)|der|The preposition 'gegenüber' takes the dative. 'die Schule' is feminine singular, so the definite article is 'der'.
+""")
 
 gaps(23, 'seit|vor|in|bis', """
 Ich wohne ___ drei Jahren hier und bleibe noch. (andauernd)|seit
@@ -93,27 +93,27 @@ Der Ausweis wird ___ zehn Jahre ausgestellt. (Gültigkeitsdauer)|für
 """, {'für':'Für marks the intended or agreed duration.', 'bis':'Bis identifies the endpoint; bis zu is used before a determiner such as zum.', 'ab':'Ab marks the starting boundary.', 'seit':'Seit would describe a period continuing from the past.', 'an':'The frame von/vom … an emphasizes the starting point.'})
 
 gaps(25, 'des|der|dem|den|die|das', """
-Während ___ Kurses bleibt das Handy aus.|des
-Während ___ Prüfung darf man nicht sprechen.|der
-Während ___ Gesprächs mache ich Notizen.|des
-Während ___ Ferien ist die Schule leer. (Plural)|der
-Während ___ Vortrags hört er aufmerksam zu.|des
-Während ___ Reise lesen wir viel.|der
-Während ___ Essens klingelt das Telefon.|des
-Während ___ Arbeiten ist der Weg gesperrt. (Plural)|der
-Während ___ Aufenthalts besuchen wir das Museum.|des
-Während ___ Ausbildung wohnt sie zu Hause.|der
-Während ___ Festes regnet es.|des
-Während ___ Verhandlungen gibt es Kaffee. (Plural)|der
-Während ___ Streiks fahren keine Busse.|des
-Während ___ Beratung stellen wir Fragen.|der
-Während ___ Gewitters bleiben wir drinnen.|des
-Während ___ Öffnungszeiten ist jemand erreichbar. (Plural)|der
-Während ___ Besuchs sprechen wir Deutsch.|des
-Während ___ Pause gehe ich hinaus.|der
-Während ___ Spiels bleibt er ruhig.|des
-Während ___ Sitzungen bleibt die Tür zu. (Plural)|der
-""", {'des':'In formal written German, während takes genitive; masculine and neuter singular use des plus the noun ending -(e)s.', 'der':'Während takes genitive here; feminine singular and plural use der.', 'dem':'Dem is dative, not the formal genitive model used here.', 'den':'Den is not the required genitive article.', 'die':'Die is not a genitive article.', 'das':'Das is not a genitive article.'})
+Während ___ Kurses bleibt das Handy aus.|des|In formal written German, 'während' takes the genitive here. 'der Kurs' is masculine singular, so the definite article is 'des'. The noun also takes a genitive '-s' or '-es'.
+Während ___ Prüfung darf man nicht sprechen.|der|In formal written German, 'während' takes the genitive here. 'die Prüfung' is feminine singular, so the definite article is 'der'.
+Während ___ Gesprächs mache ich Notizen.|des|In formal written German, 'während' takes the genitive here. 'das Gespräch' is neuter singular, so the definite article is 'des'. The noun also takes a genitive '-s' or '-es'.
+Während ___ Ferien ist die Schule leer. (Plural)|der|In formal written German, 'während' takes the genitive here. 'die Ferien' is plural, so the definite article is 'der'.
+Während ___ Vortrags hört er aufmerksam zu.|des|In formal written German, 'während' takes the genitive here. 'der Vortrag' is masculine singular, so the definite article is 'des'. The noun also takes a genitive '-s' or '-es'.
+Während ___ Reise lesen wir viel.|der|In formal written German, 'während' takes the genitive here. 'die Reise' is feminine singular, so the definite article is 'der'.
+Während ___ Essens klingelt das Telefon.|des|In formal written German, 'während' takes the genitive here. 'das Essen' is neuter singular, so the definite article is 'des'. The noun also takes a genitive '-s' or '-es'.
+Während ___ Arbeiten ist der Weg gesperrt. (Plural)|der|In formal written German, 'während' takes the genitive here. 'die Arbeiten' is plural, so the definite article is 'der'.
+Während ___ Aufenthalts besuchen wir das Museum.|des|In formal written German, 'während' takes the genitive here. 'der Aufenthalt' is masculine singular, so the definite article is 'des'. The noun also takes a genitive '-s' or '-es'.
+Während ___ Ausbildung wohnt sie zu Hause.|der|In formal written German, 'während' takes the genitive here. 'die Ausbildung' is feminine singular, so the definite article is 'der'.
+Während ___ Festes regnet es.|des|In formal written German, 'während' takes the genitive here. 'das Fest' is neuter singular, so the definite article is 'des'. The noun also takes a genitive '-s' or '-es'.
+Während ___ Verhandlungen gibt es Kaffee. (Plural)|der|In formal written German, 'während' takes the genitive here. 'die Verhandlungen' is plural, so the definite article is 'der'.
+Während ___ Streiks fahren keine Busse.|des|In formal written German, 'während' takes the genitive here. 'der Streik' is masculine singular, so the definite article is 'des'. The noun also takes a genitive '-s' or '-es'.
+Während ___ Beratung stellen wir Fragen.|der|In formal written German, 'während' takes the genitive here. 'die Beratung' is feminine singular, so the definite article is 'der'.
+Während ___ Gewitters bleiben wir drinnen.|des|In formal written German, 'während' takes the genitive here. 'das Gewitter' is neuter singular, so the definite article is 'des'. The noun also takes a genitive '-s' or '-es'.
+Während ___ Öffnungszeiten ist jemand erreichbar. (Plural)|der|In formal written German, 'während' takes the genitive here. 'die Öffnungszeiten' is plural, so the definite article is 'der'.
+Während ___ Besuchs sprechen wir Deutsch.|des|In formal written German, 'während' takes the genitive here. 'der Besuch' is masculine singular, so the definite article is 'des'. The noun also takes a genitive '-s' or '-es'.
+Während ___ Pause gehe ich hinaus.|der|In formal written German, 'während' takes the genitive here. 'die Pause' is feminine singular, so the definite article is 'der'.
+Während ___ Spiels bleibt er ruhig.|des|In formal written German, 'während' takes the genitive here. 'das Spiel' is neuter singular, so the definite article is 'des'. The noun also takes a genitive '-s' or '-es'.
+Während ___ Sitzungen bleibt die Tür zu. (Plural)|der|In formal written German, 'während' takes the genitive here. 'die Sitzungen' is plural, so the definite article is 'der'.
+""")
 
 # Complete noun-phrase paradigms, with five lexical contexts in four cases.
 adjectives = [
@@ -128,45 +128,47 @@ for unit in (26, 27):
         noun_acc = 'Kollegen' if noun == 'Kollege' else noun
         if unit == 26:
             forms = [
-                (f"{'Der' if gender=='m' else 'Die' if gender=='f' else 'Das'} ___ {noun} ist hier.", 'e', 'Nominative singular after a definite article takes adjective -e.'),
-                (f"Ich suche {'den' if gender=='m' else 'die' if gender=='f' else 'das'} ___ {noun_acc}.", 'en' if gender=='m' else 'e', 'After a definite article, masculine accusative takes -en; feminine and neuter accusative take -e.'),
-                (f"Mit {'der' if gender=='f' else 'dem'} ___ {noun_acc} bin ich zufrieden.", 'en', 'Dative adjectives after a definite article take -en.'),
-                (f"Mit den ___ {datplural} bin ich zufrieden.", 'en', 'Dative plural after den takes adjective -en and a dative plural noun.'),
+                (f"{'Der' if gender=='m' else 'Die' if gender=='f' else 'Das'} ___ {noun} ist hier.", 'e', noun, gender, 'nominative', 'the definite article'),
+                (f"Ich suche {'den' if gender=='m' else 'die' if gender=='f' else 'das'} ___ {noun_acc}.", 'en' if gender=='m' else 'e', noun_acc, gender, 'accusative', 'the definite article'),
+                (f"Mit {'der' if gender=='f' else 'dem'} ___ {noun_acc} bin ich zufrieden.", 'en', noun_acc, gender, 'dative', 'the definite article'),
+                (f"Mit den ___ {datplural} bin ich zufrieden.", 'en', datplural, 'p', 'dative', 'the definite article'),
             ]
         else:
             forms = [
-                (f"{'Eine' if gender=='f' else 'Ein'} ___ {noun} ist hier.", {'m':'er','f':'e','n':'es'}[gender], 'After ein without an ending, the adjective marks gender; after eine it takes -e.'),
-                (f"Ich suche {'einen' if gender=='m' else 'eine' if gender=='f' else 'ein'} ___ {noun_acc}.", {'m':'en','f':'e','n':'es'}[gender], 'Mixed adjective declension uses -en after einen, -e after eine, and -es after neuter ein.'),
-                (f"Mit {'meiner' if gender=='f' else 'meinem'} ___ {noun_acc} bin ich zufrieden.", 'en', 'Dative adjectives after an ein-type determiner take -en.'),
-                (f"Meine ___ {plural} sind hier.", 'en', 'Plural adjectives after a possessive determiner take -en.'),
+                (f"{'Eine' if gender=='f' else 'Ein'} ___ {noun} ist hier.", {'m':'er','f':'e','n':'es'}[gender], noun, gender, 'nominative', 'the indefinite article'),
+                (f"Ich suche {'einen' if gender=='m' else 'eine' if gender=='f' else 'ein'} ___ {noun_acc}.", {'m':'en','f':'e','n':'es'}[gender], noun_acc, gender, 'accusative', 'the indefinite article'),
+                (f"Mit {'meiner' if gender=='f' else 'meinem'} ___ {noun_acc} bin ich zufrieden.", 'en', noun_acc, gender, 'dative', 'a possessive determiner'),
+                (f"Meine ___ {plural} sind hier.", 'en', plural, 'p', 'nominative', 'a possessive determiner'),
             ]
-        for prompt, ending, why in forms:
+        for prompt, ending, head, head_gender, case, determiner in forms:
             correct = stem + ending
             wrong = [stem + e for e in ['e','en','er','es','em'] if e != ending][:3]
+            why = (f"'{head}' is {NOUN_TYPES[head_gender]} here. In the {case} after {determiner}, "
+                   f"the adjective takes '-{ending}', giving '{correct}'.")
             LESSONS.setdefault(unit, []).append(question(prompt, correct, wrong, why, 'Complete the adjective.'))
 
 gaps(28, 'frischer|frische|frisches|frischen|frischem', """
-___ Kaffee steht bereit. (Nominativ)|Frischer|Without an article, masculine nominative takes -er; capitalize at the start.
-Wir trinken ___ Kaffee. (Akkusativ)|frischen
-Mit ___ Kaffee beginnt der Tag. (Dativ)|frischem
-___ Milch ist im Kühlschrank. (Nominativ)|Frische|Without an article, feminine nominative takes -e; capitalize at the start.
-Ich kaufe ___ Milch. (Akkusativ)|frische
-Mit ___ Milch schmeckt es besser. (Dativ)|frischer
-___ Brot liegt auf dem Tisch. (Nominativ)|Frisches|Without an article, neuter nominative takes -es; capitalize at the start.
-Wir essen ___ Brot. (Akkusativ)|frisches
-Mit ___ Brot ist die Suppe gut. (Dativ)|frischem
-___ Blumen stehen am Fenster. (Plural)|Frische|Article-free nominative plural adjectives take -e; capitalize initially.
-Ich kaufe ___ Blumen. (Akkusativ Plural)|frische
-Mit ___ Blumen schmückt sie den Raum. (Dativ Plural)|frischen
-Wir bieten ___ Gemüse an. (Akkusativ)|frisches
-Sie kocht mit ___ Gemüse. (Dativ)|frischem
-___ Käse riecht gut. (Nominativ)|Frischer|Masculine nominative without an article takes -er.
-Wir kaufen ___ Käse. (Akkusativ)|frischen
-Mit ___ Käse schmeckt die Pizza besser. (Dativ)|frischem
-___ Äpfel sind angekommen. (Plural)|Frische|Without an article, nominative plural uses -e.
-Die Lieferung enthält ___ Äpfel. (Akkusativ Plural)|frische
-Der Saft besteht aus ___ Äpfeln. (Dativ Plural)|frischen
-""", {'frischer':'Strong -er marks masculine nominative or feminine dative, as required by this phrase.', 'frische':'Strong -e marks feminine nominative/accusative or nominative/accusative plural.', 'frisches':'Strong -es marks neuter nominative or accusative without an article.', 'frischen':'Strong -en marks masculine accusative or dative plural here.', 'frischem':'Strong -em marks masculine or neuter dative without an article.'})
+___ Kaffee steht bereit. (Nominativ)|Frischer|'der Kaffee' is masculine singular. In the nominative with no article, the adjective takes '-er', giving 'Frischer'.
+Wir trinken ___ Kaffee. (Akkusativ)|frischen|'der Kaffee' is masculine singular. In the accusative with no article, the adjective takes '-en', giving 'frischen'.
+Mit ___ Kaffee beginnt der Tag. (Dativ)|frischem|'der Kaffee' is masculine singular. In the dative with no article, the adjective takes '-em', giving 'frischem'.
+___ Milch ist im Kühlschrank. (Nominativ)|Frische|'die Milch' is feminine singular. In the nominative with no article, the adjective takes '-e', giving 'Frische'.
+Ich kaufe ___ Milch. (Akkusativ)|frische|'die Milch' is feminine singular. In the accusative with no article, the adjective takes '-e', giving 'frische'.
+Mit ___ Milch schmeckt es besser. (Dativ)|frischer|'die Milch' is feminine singular. In the dative with no article, the adjective takes '-er', giving 'frischer'.
+___ Brot liegt auf dem Tisch. (Nominativ)|Frisches|'das Brot' is neuter singular. In the nominative with no article, the adjective takes '-es', giving 'Frisches'.
+Wir essen ___ Brot. (Akkusativ)|frisches|'das Brot' is neuter singular. In the accusative with no article, the adjective takes '-es', giving 'frisches'.
+Mit ___ Brot ist die Suppe gut. (Dativ)|frischem|'das Brot' is neuter singular. In the dative with no article, the adjective takes '-em', giving 'frischem'.
+___ Blumen stehen am Fenster. (Plural)|Frische|'die Blumen' is plural. In the nominative with no article, the adjective takes '-e', giving 'Frische'.
+Ich kaufe ___ Blumen. (Akkusativ Plural)|frische|'die Blumen' is plural. In the accusative with no article, the adjective takes '-e', giving 'frische'.
+Mit ___ Blumen schmückt sie den Raum. (Dativ Plural)|frischen|'die Blumen' is plural. In the dative with no article, the adjective takes '-en', giving 'frischen'.
+Wir bieten ___ Gemüse an. (Akkusativ)|frisches|'das Gemüse' is neuter singular. In the accusative with no article, the adjective takes '-es', giving 'frisches'.
+Sie kocht mit ___ Gemüse. (Dativ)|frischem|'das Gemüse' is neuter singular. In the dative with no article, the adjective takes '-em', giving 'frischem'.
+___ Käse riecht gut. (Nominativ)|Frischer|'der Käse' is masculine singular. In the nominative with no article, the adjective takes '-er', giving 'Frischer'.
+Wir kaufen ___ Käse. (Akkusativ)|frischen|'der Käse' is masculine singular. In the accusative with no article, the adjective takes '-en', giving 'frischen'.
+Mit ___ Käse schmeckt die Pizza besser. (Dativ)|frischem|'der Käse' is masculine singular. In the dative with no article, the adjective takes '-em', giving 'frischem'.
+___ Äpfel sind angekommen. (Plural)|Frische|'die Äpfel' is plural. In the nominative with no article, the adjective takes '-e', giving 'Frische'.
+Die Lieferung enthält ___ Äpfel. (Akkusativ Plural)|frische|'die Äpfel' is plural. In the accusative with no article, the adjective takes '-e', giving 'frische'.
+Der Saft besteht aus ___ Äpfeln. (Dativ Plural)|frischen|'die Äpfel' is plural. In the dative with no article, the adjective takes '-en', giving 'frischen'.
+""")
 
 comparatives = [
  ('schnell','schneller'),('langsam','langsamer'),('klein','kleiner'),('groß','größer'),
@@ -180,27 +182,27 @@ for stem, comparative in comparatives:
         f"The comparative of '{stem}' is '{comparative}'; als introduces the unequal comparison.", 'Choose the comparative form.'))
 
 gaps(30, 'schnellere|schnelleren|schnellerer|schnelleres|schnellsten|schnellste|schnellstes|schnellster', """
-Der ___ Zug fährt schon ab. (Komparativ)|schnellere
-Ich nehme den ___ Zug. (Komparativ)|schnelleren
-Mit dem ___ Zug spare ich Zeit. (Komparativ)|schnelleren
-Ein ___ Zug wäre besser. (Komparativ)|schnellerer
-Wir suchen ein ___ Verkehrsmittel. (Komparativ)|schnelleres
-Die ___ Verbindung ist teurer. (Komparativ)|schnellere
-Ich wähle eine ___ Verbindung. (Komparativ)|schnellere
-Wir fahren mit einer ___ Verbindung. (Komparativ)|schnelleren
-Das ___ Auto steht dort. (Komparativ)|schnellere
-Ich wünsche mir ___ Züge. (ohne Artikel; Komparativ)|schnellere
-Der ___ Zug gewinnt den Vergleich. (Superlativ)|schnellste
-Ich nehme den ___ Zug. (Superlativ)|schnellsten
-Mit dem ___ Zug bin ich früher da. (Superlativ)|schnellsten
-Die ___ Verbindung kostet mehr. (Superlativ)|schnellste
-Das ___ Fahrzeug steht vorne. (Superlativ)|schnellste
-Die ___ Züge halten hier nicht. (Superlativ)|schnellsten
-Wir nehmen die ___ Verbindung. (Superlativ)|schnellste
-Mit den ___ Zügen dauert es eine Stunde. (Superlativ)|schnellsten
-Sein ___ Auto steht in der Garage. (Superlativ)|schnellstes
-Ihr ___ Zug fährt um acht. (Superlativ; Nominativ Singular)|schnellster
-""", "Use the requested comparative/superlative stem plus the adjective ending required by the determiner and case: '{answer}'.")
+Der ___ Zug fährt schon ab. (Komparativ)|schnellere|'der Zug' is masculine singular. In the nominative with a definite article, the adjective takes '-e', giving 'schnellere'.
+Ich nehme den ___ Zug. (Komparativ)|schnelleren|'der Zug' is masculine singular. In the accusative with a definite article, the adjective takes '-en', giving 'schnelleren'.
+Mit dem ___ Zug spare ich Zeit. (Komparativ)|schnelleren|'der Zug' is masculine singular. In the dative with a definite article, the adjective takes '-en', giving 'schnelleren'.
+Ein ___ Zug wäre besser. (Komparativ)|schnellerer|'der Zug' is masculine singular. In the nominative with an indefinite article, the adjective takes '-er', giving 'schnellerer'.
+Wir suchen ein ___ Verkehrsmittel. (Komparativ)|schnelleres|'das Verkehrsmittel' is neuter singular. In the accusative with an indefinite article, the adjective takes '-es', giving 'schnelleres'.
+Die ___ Verbindung ist teurer. (Komparativ)|schnellere|'die Verbindung' is feminine singular. In the nominative with a definite article, the adjective takes '-e', giving 'schnellere'.
+Ich wähle eine ___ Verbindung. (Komparativ)|schnellere|'die Verbindung' is feminine singular. In the accusative with an indefinite article, the adjective takes '-e', giving 'schnellere'.
+Wir fahren mit einer ___ Verbindung. (Komparativ)|schnelleren|'die Verbindung' is feminine singular. In the dative with an indefinite article, the adjective takes '-en', giving 'schnelleren'.
+Das ___ Auto steht dort. (Komparativ)|schnellere|'das Auto' is neuter singular. In the nominative with a definite article, the adjective takes '-e', giving 'schnellere'.
+Ich wünsche mir ___ Züge. (ohne Artikel; Komparativ)|schnellere|'die Züge' is plural. In the accusative with no article, the adjective takes '-lere', giving 'schnellere'.
+Der ___ Zug gewinnt den Vergleich. (Superlativ)|schnellste|'der Zug' is masculine singular. In the nominative with a definite article, the adjective takes '-e', giving 'schnellste'.
+Ich nehme den ___ Zug. (Superlativ)|schnellsten|'der Zug' is masculine singular. In the accusative with a definite article, the adjective takes '-en', giving 'schnellsten'.
+Mit dem ___ Zug bin ich früher da. (Superlativ)|schnellsten|'der Zug' is masculine singular. In the dative with a definite article, the adjective takes '-en', giving 'schnellsten'.
+Die ___ Verbindung kostet mehr. (Superlativ)|schnellste|'die Verbindung' is feminine singular. In the nominative with a definite article, the adjective takes '-e', giving 'schnellste'.
+Das ___ Fahrzeug steht vorne. (Superlativ)|schnellste|'das Fahrzeug' is neuter singular. In the nominative with a definite article, the adjective takes '-e', giving 'schnellste'.
+Die ___ Züge halten hier nicht. (Superlativ)|schnellsten|'die Züge' is plural. In the nominative with a definite article, the adjective takes '-en', giving 'schnellsten'.
+Wir nehmen die ___ Verbindung. (Superlativ)|schnellste|'die Verbindung' is feminine singular. In the accusative with a definite article, the adjective takes '-e', giving 'schnellste'.
+Mit den ___ Zügen dauert es eine Stunde. (Superlativ)|schnellsten|'die Züge' is plural. In the dative with a definite article, the adjective takes '-en', giving 'schnellsten'.
+Sein ___ Auto steht in der Garage. (Superlativ)|schnellstes|'das Auto' is neuter singular. In the nominative with a possessive determiner, the adjective takes '-es', giving 'schnellstes'.
+Ihr ___ Zug fährt um acht. (Superlativ; Nominativ Singular)|schnellster|'der Zug' is masculine singular. In the nominative with a possessive determiner, the adjective takes '-er', giving 'schnellster'.
+""")
 
 gaps(31, 'wie|als|dass|ob', """
 Der Kurs ist genauso interessant ___ der vorige.|wie
@@ -427,27 +429,27 @@ Ich bin mit ___ verabredet. (keiner Person; mit Kasusendung)|niemandem
 """, {'jemand':'Jemand is nominative and refers to a person.', 'jemanden':'The explicitly inflected accusative form is jemanden; the verb requires an object in accusative.', 'jemandem':'The explicitly inflected dative form is jemandem.', 'niemand':'Niemand is the nominative subject meaning no one.', 'niemanden':'The explicitly inflected accusative negative person pronoun is niemanden.', 'niemandem':'The explicitly inflected dative negative person pronoun is niemandem.', 'etwas':'Etwas refers to an unspecified thing, rather than a person.', 'nichts':'Nichts means no thing, unlike niemand for no person.'})
 
 gaps(41, 'welcher|welche|welches|welchen|welchem', """
-Hier sind zwei Mäntel. ___ gefällt dir? (Frage)|Welcher|A masculine nominative pronoun is welcher; capitalize the question's first word.
-Du brauchst Stifte? Ich habe ___. (unbestimmte Menge)|welche
-Von den Kleidern: ___ nimmst du? (Akkusativ Singular)|Welches|A neuter accusative question pronoun is welches, capitalized initially.
-Es gibt mehrere Busse. Mit ___ fahren wir? (Singular)|welchem
-Von den Taschen: ___ gehört dir?|Welche|The feminine nominative question form is welche.
-Ich brauche Klebstoff. Hast du ___? (unbestimmte Menge)|welchen
-Wir brauchen Milch. Hast du ___? (unbestimmte Menge)|welche
-Es gibt mehrere Geräte. ___ funktioniert? (Singular)|Welches|Neuter nominative uses welches.
-Die Schuhe sind schön. ___ kaufst du? (Plural)|Welche|Plural accusative uses welche.
-Ich brauche einen Stift. Mit ___ schreibst du? (Singular)|welchem
-Wir suchen Bücher. Hier liegen ___. (einige)|welche
-Hier sind zwei Frauen. Mit ___ hast du gesprochen? (Singular)|welcher
-Es gibt mehrere Züge. ___ fährt zuerst?|Welcher|A masculine nominative standalone pronoun is welcher.
-Ich suche frisches Brot. Hast du ___? (unbestimmte Menge)|welches
-Diese Äpfel sind reif. Ich nehme ___. (einige)|welche
-Hier stehen zwei Wagen. ___ leihst du mir? (Singular)|Welchen|Masculine accusative takes welchen.
-Das sind die Farben. Mit ___ malst du? (Plural)|welchen
-Es gibt zwei Schulen. ___ besuchst du?|Welche|Feminine accusative uses welche.
-Ich habe Papier. Brauchst du ___? (unbestimmte Menge)|welches
-Die Schlüssel liegen dort. ___ ist deiner?|Welcher|The pronoun replaces a masculine nominative noun, so it is welcher.
-""", "The standalone form '{answer}' agrees with the omitted noun in gender/number and takes the case required in its own clause.")
+Hier sind zwei Mäntel. ___ gefällt dir? (Frage)|Welcher|'der Mantel' is masculine singular. The standalone form of welcher replaces it here, so the nominative form is 'Welcher'.
+Du brauchst Stifte? Ich habe ___. (unbestimmte Menge)|welche|'die Stifte' is plural. The standalone form of welcher replaces it here, so the accusative form is 'welche'.
+Von den Kleidern: ___ nimmst du? (Akkusativ Singular)|Welches|'das Kleid' is neuter singular. The standalone form of welcher replaces it here, so the accusative form is 'Welches'.
+Es gibt mehrere Busse. Mit ___ fahren wir? (Singular)|welchem|'der Bus' is masculine singular. The standalone form of welcher replaces it here, so the dative form is 'welchem'.
+Von den Taschen: ___ gehört dir?|Welche|'die Tasche' is feminine singular. The standalone form of welcher replaces it here, so the nominative form is 'Welche'.
+Ich brauche Klebstoff. Hast du ___? (unbestimmte Menge)|welchen|'der Klebstoff' is masculine singular. The standalone form of welcher replaces it here, so the accusative form is 'welchen'.
+Wir brauchen Milch. Hast du ___? (unbestimmte Menge)|welche|'die Milch' is feminine singular. The standalone form of welcher replaces it here, so the accusative form is 'welche'.
+Es gibt mehrere Geräte. ___ funktioniert? (Singular)|Welches|'das Gerät' is neuter singular. The standalone form of welcher replaces it here, so the nominative form is 'Welches'.
+Die Schuhe sind schön. ___ kaufst du? (Plural)|Welche|'die Schuhe' is plural. The standalone form of welcher replaces it here, so the accusative form is 'Welche'.
+Ich brauche einen Stift. Mit ___ schreibst du? (Singular)|welchem|'der Stift' is masculine singular. The standalone form of welcher replaces it here, so the dative form is 'welchem'.
+Wir suchen Bücher. Hier liegen ___. (einige)|welche|'die Bücher' is plural. The standalone form of welcher replaces it here, so the nominative form is 'welche'.
+Hier sind zwei Frauen. Mit ___ hast du gesprochen? (Singular)|welcher|'die Frau' is feminine singular. The standalone form of welcher replaces it here, so the dative form is 'welcher'.
+Es gibt mehrere Züge. ___ fährt zuerst?|Welcher|'der Zug' is masculine singular. The standalone form of welcher replaces it here, so the nominative form is 'Welcher'.
+Ich suche frisches Brot. Hast du ___? (unbestimmte Menge)|welches|'das Brot' is neuter singular. The standalone form of welcher replaces it here, so the accusative form is 'welches'.
+Diese Äpfel sind reif. Ich nehme ___. (einige)|welche|'die Äpfel' is plural. The standalone form of welcher replaces it here, so the accusative form is 'welche'.
+Hier stehen zwei Wagen. ___ leihst du mir? (Singular)|Welchen|'der Wagen' is masculine singular. The standalone form of welcher replaces it here, so the accusative form is 'Welchen'.
+Das sind die Farben. Mit ___ malst du? (Plural)|welchen|'die Farben' is plural. The standalone form of welcher replaces it here, so the dative form is 'welchen'.
+Es gibt zwei Schulen. ___ besuchst du?|Welche|'die Schule' is feminine singular. The standalone form of welcher replaces it here, so the accusative form is 'Welche'.
+Ich habe Papier. Brauchst du ___? (unbestimmte Menge)|welches|'das Papier' is neuter singular. The standalone form of welcher replaces it here, so the accusative form is 'welches'.
+Die Schlüssel liegen dort. ___ ist deiner?|Welcher|'der Schlüssel' is masculine singular. The standalone form of welcher replaces it here, so the nominative form is 'Welcher'.
+""")
 
 gaps(42, 'hätte|hätten|wäre|wären|könnte|könnten|könntest|hättest', """
 Ich ___ gern einen Termin. (haben, höflich)|hätte
@@ -554,47 +556,47 @@ for n, stem in ordinals:
         LESSONS.setdefault(48, []).append(question(prompt, stem+ending,[stem+e for e in ['e','en','er','es','em'] if e!=ending][:3],why,'Complete the ordinal adjective.'))
 
 gaps(49, 'des|der|dem|den|die|das', """
-Das ist das Dach ___ Hauses.|des
-Die Tasche ___ Frau ist rot.|der
-Die Namen ___ Kinder stehen hier. (Plural)|der
-Die Tür ___ Büros ist zu.|des
-Der Titel ___ Buches ist lang.|des
-Das Ende ___ Reise war schön.|der
-Die Arbeit ___ Kollegen ist fertig. (Plural)|der
-Die Öffnungszeiten ___ Geschäfts haben sich geändert.|des
-Der Anfang ___ Films ist spannend.|des
-Die Nummer ___ Wohnung fehlt.|der
-Die Farbe ___ Autos gefällt mir.|des
-Die Stimme ___ Lehrerin ist leise.|der
-Die Rechte ___ Arbeitnehmer sind wichtig. (Plural)|der
-Der Preis ___ Fahrrads ist hoch.|des
-Die Dauer ___ Ausbildung beträgt drei Jahre.|der
-Der Garten ___ Nachbarn ist groß.|des
-Die Meinung ___ Eltern ist klar.|der
-Die Adresse ___ Hotels steht hier.|des
-Der Inhalt ___ Tasche ist nass.|der
-Die Ergebnisse ___ Prüfungen kommen morgen. (Plural)|der
-""", {'des':'Masculine/neuter genitive singular uses des; regular masculine/neuter nouns add -(e)s, while weak nouns such as Nachbar take -n.', 'der':'Feminine singular and plural genitive use der; the following noun does not add a new genitive -s.', 'dem':'Dem marks dative, not possession in this genitive noun phrase.', 'den':'Den is not the genitive article required here.', 'die':'Die is not the required genitive article.', 'das':'Das is not the required genitive article.'})
+Das ist das Dach ___ Hauses.|des|The blank introduces a genitive phrase expressing possession or a relationship. 'das Haus' is neuter singular, so its definite article is 'des'. The noun also takes '-s' or '-es'.
+Die Tasche ___ Frau ist rot.|der|The blank introduces a genitive phrase expressing possession or a relationship. 'die Frau' is feminine singular, so its definite article is 'der'.
+Die Namen ___ Kinder stehen hier. (Plural)|der|The blank introduces a genitive phrase expressing possession or a relationship. 'die Kinder' is plural, so its definite article is 'der'.
+Die Tür ___ Büros ist zu.|des|The blank introduces a genitive phrase expressing possession or a relationship. 'das Büro' is neuter singular, so its definite article is 'des'. The noun also takes '-s' or '-es'.
+Der Titel ___ Buches ist lang.|des|The blank introduces a genitive phrase expressing possession or a relationship. 'das Buch' is neuter singular, so its definite article is 'des'. The noun also takes '-s' or '-es'.
+Das Ende ___ Reise war schön.|der|The blank introduces a genitive phrase expressing possession or a relationship. 'die Reise' is feminine singular, so its definite article is 'der'.
+Die Arbeit ___ Kollegen ist fertig. (Plural)|der|The blank introduces a genitive phrase expressing possession or a relationship. 'die Kollegen' is plural, so its definite article is 'der'.
+Die Öffnungszeiten ___ Geschäfts haben sich geändert.|des|The blank introduces a genitive phrase expressing possession or a relationship. 'das Geschäft' is neuter singular, so its definite article is 'des'. The noun also takes '-s' or '-es'.
+Der Anfang ___ Films ist spannend.|des|The blank introduces a genitive phrase expressing possession or a relationship. 'der Film' is masculine singular, so its definite article is 'des'. The noun also takes '-s' or '-es'.
+Die Nummer ___ Wohnung fehlt.|der|The blank introduces a genitive phrase expressing possession or a relationship. 'die Wohnung' is feminine singular, so its definite article is 'der'.
+Die Farbe ___ Autos gefällt mir.|des|The blank introduces a genitive phrase expressing possession or a relationship. 'das Auto' is neuter singular, so its definite article is 'des'. The noun also takes '-s' or '-es'.
+Die Stimme ___ Lehrerin ist leise.|der|The blank introduces a genitive phrase expressing possession or a relationship. 'die Lehrerin' is feminine singular, so its definite article is 'der'.
+Die Rechte ___ Arbeitnehmer sind wichtig. (Plural)|der|The blank introduces a genitive phrase expressing possession or a relationship. 'die Arbeitnehmer' is plural, so its definite article is 'der'.
+Der Preis ___ Fahrrads ist hoch.|des|The blank introduces a genitive phrase expressing possession or a relationship. 'das Fahrrad' is neuter singular, so its definite article is 'des'. The noun also takes '-s' or '-es'.
+Die Dauer ___ Ausbildung beträgt drei Jahre.|der|The blank introduces a genitive phrase expressing possession or a relationship. 'die Ausbildung' is feminine singular, so its definite article is 'der'.
+Der Garten ___ Nachbarn ist groß.|des|The blank introduces a genitive phrase expressing possession or a relationship. 'der Nachbar' is masculine singular, so its definite article is 'des'. As a weak masculine noun, 'Nachbar' takes '-n' in this phrase.
+Die Meinung ___ Eltern ist klar.|der|The blank introduces a genitive phrase expressing possession or a relationship. 'die Eltern' is plural, so its definite article is 'der'.
+Die Adresse ___ Hotels steht hier.|des|The blank introduces a genitive phrase expressing possession or a relationship. 'das Hotel' is neuter singular, so its definite article is 'des'. The noun also takes '-s' or '-es'.
+Der Inhalt ___ Tasche ist nass.|der|The blank introduces a genitive phrase expressing possession or a relationship. 'die Tasche' is feminine singular, so its definite article is 'der'.
+Die Ergebnisse ___ Prüfungen kommen morgen. (Plural)|der|The blank introduces a genitive phrase expressing possession or a relationship. 'die Prüfungen' is plural, so its definite article is 'der'.
+""")
 
 gaps(50, 'des|der|dem|den|die|das|einer|einem|einen', """
-Innerhalb ___ Woche bekommen Sie Bescheid. (unbestimmter Artikel)|einer
-Außerhalb ___ Stadt ist es ruhiger. (bestimmter Artikel)|der
-Statt ___ Originals schicken wir eine Kopie. (bestimmter Artikel)|des
-Anstatt ___ Autos nehmen wir das Rad. (bestimmter Artikel)|des
-Innerhalb ___ Gebäudes gilt Rauchverbot. (bestimmter Artikel)|des
-Außerhalb ___ Öffnungszeiten ist geschlossen. (Plural)|der
-Statt ___ Rechnung bekam ich eine Mahnung. (bestimmter Artikel)|der
-Innerhalb ___ Monats muss es fertig sein. (bestimmter Artikel)|des
-Außerhalb ___ Geländes darf man parken. (bestimmter Artikel)|des
-Anstatt ___ Lehrerin kommt der Leiter. (bestimmter Artikel)|der
-Innerhalb ___ Grenzen gilt das Gesetz. (Plural)|der
-Außerhalb ___ Arbeitszeit bin ich nicht erreichbar. (bestimmter Artikel)|der
-Statt ___ Briefes schreibe ich eine E-Mail. (bestimmter Artikel)|des
-Innerhalb ___ Frist zahlen wir. (bestimmter Artikel)|der
-Außerhalb ___ Dorfes liegt ein See.|des
-Anstatt ___ Vertrags bekam sie ein Angebot. (bestimmter Artikel)|des
-Innerhalb ___ Jahres änderte sich alles. (bestimmter Artikel)|des
-Außerhalb ___ Schule wartet die Gruppe.|der
-Statt ___ Geschenke sammeln wir Geld. (Plural)|der
-Innerhalb ___ Stunde ist er da. (unbestimmter Artikel)|einer
-""", "The formal written model uses genitive after this preposition; '{answer}' matches the noun's gender and number.")
+Innerhalb ___ Woche bekommen Sie Bescheid. (unbestimmter Artikel)|einer|In formal written German, 'innerhalb' takes the genitive here. 'die Woche' is feminine singular, so the indefinite article is 'einer'.
+Außerhalb ___ Stadt ist es ruhiger. (bestimmter Artikel)|der|In formal written German, 'außerhalb' takes the genitive here. 'die Stadt' is feminine singular, so the definite article is 'der'.
+Statt ___ Originals schicken wir eine Kopie. (bestimmter Artikel)|des|In formal written German, 'statt' takes the genitive here. 'das Original' is neuter singular, so the definite article is 'des'. The noun also takes a genitive '-s' or '-es'.
+Anstatt ___ Autos nehmen wir das Rad. (bestimmter Artikel)|des|In formal written German, 'anstatt' takes the genitive here. 'das Auto' is neuter singular, so the definite article is 'des'. The noun also takes a genitive '-s' or '-es'.
+Innerhalb ___ Gebäudes gilt Rauchverbot. (bestimmter Artikel)|des|In formal written German, 'innerhalb' takes the genitive here. 'das Gebäude' is neuter singular, so the definite article is 'des'. The noun also takes a genitive '-s' or '-es'.
+Außerhalb ___ Öffnungszeiten ist geschlossen. (Plural)|der|In formal written German, 'außerhalb' takes the genitive here. 'die Öffnungszeiten' is plural, so the definite article is 'der'.
+Statt ___ Rechnung bekam ich eine Mahnung. (bestimmter Artikel)|der|In formal written German, 'statt' takes the genitive here. 'die Rechnung' is feminine singular, so the definite article is 'der'.
+Innerhalb ___ Monats muss es fertig sein. (bestimmter Artikel)|des|In formal written German, 'innerhalb' takes the genitive here. 'der Monat' is masculine singular, so the definite article is 'des'. The noun also takes a genitive '-s' or '-es'.
+Außerhalb ___ Geländes darf man parken. (bestimmter Artikel)|des|In formal written German, 'außerhalb' takes the genitive here. 'das Gelände' is neuter singular, so the definite article is 'des'. The noun also takes a genitive '-s' or '-es'.
+Anstatt ___ Lehrerin kommt der Leiter. (bestimmter Artikel)|der|In formal written German, 'anstatt' takes the genitive here. 'die Lehrerin' is feminine singular, so the definite article is 'der'.
+Innerhalb ___ Grenzen gilt das Gesetz. (Plural)|der|In formal written German, 'innerhalb' takes the genitive here. 'die Grenzen' is plural, so the definite article is 'der'.
+Außerhalb ___ Arbeitszeit bin ich nicht erreichbar. (bestimmter Artikel)|der|In formal written German, 'außerhalb' takes the genitive here. 'die Arbeitszeit' is feminine singular, so the definite article is 'der'.
+Statt ___ Briefes schreibe ich eine E-Mail. (bestimmter Artikel)|des|In formal written German, 'statt' takes the genitive here. 'der Brief' is masculine singular, so the definite article is 'des'. The noun also takes a genitive '-s' or '-es'.
+Innerhalb ___ Frist zahlen wir. (bestimmter Artikel)|der|In formal written German, 'innerhalb' takes the genitive here. 'die Frist' is feminine singular, so the definite article is 'der'.
+Außerhalb ___ Dorfes liegt ein See.|des|In formal written German, 'außerhalb' takes the genitive here. 'das Dorf' is neuter singular, so the definite article is 'des'. The noun also takes a genitive '-s' or '-es'.
+Anstatt ___ Vertrags bekam sie ein Angebot. (bestimmter Artikel)|des|In formal written German, 'anstatt' takes the genitive here. 'der Vertrag' is masculine singular, so the definite article is 'des'. The noun also takes a genitive '-s' or '-es'.
+Innerhalb ___ Jahres änderte sich alles. (bestimmter Artikel)|des|In formal written German, 'innerhalb' takes the genitive here. 'das Jahr' is neuter singular, so the definite article is 'des'. The noun also takes a genitive '-s' or '-es'.
+Außerhalb ___ Schule wartet die Gruppe.|der|In formal written German, 'außerhalb' takes the genitive here. 'die Schule' is feminine singular, so the definite article is 'der'.
+Statt ___ Geschenke sammeln wir Geld. (Plural)|der|In formal written German, 'statt' takes the genitive here. 'die Geschenke' is plural, so the definite article is 'der'.
+Innerhalb ___ Stunde ist er da. (unbestimmter Artikel)|einer|In formal written German, 'innerhalb' takes the genitive here. 'die Stunde' is feminine singular, so the indefinite article is 'einer'.
+""")

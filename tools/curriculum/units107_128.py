@@ -1,4 +1,4 @@
-from .core import gaps, meanings, explicit, LESSONS, question
+from .core import gaps, meanings, explicit, LESSONS, NOUN_TYPES, question
 
 relatives = [
  ('der Mann','m','hier wohnt','ich auf dem Foto sehe'),
@@ -25,59 +25,60 @@ relatives = [
 for noun,g,nom_clause,acc_clause in relatives:
     for unit,clause,correct in [(107,nom_clause,{'m':'der','f':'die','n':'das','p':'die'}[g]),(108,acc_clause,{'m':'den','f':'die','n':'das','p':'die'}[g])]:
         intro='Das sind' if g=='p' else 'Das ist'
+        role = 'the nominative subject' if unit == 107 else 'the accusative object'
         LESSONS.setdefault(unit, []).append(question(f'{intro} {noun}, ___ {clause}.',correct,
             [x for x in ['der','die','das','den','dem','denen'] if x!=correct][:3],
-            f"The antecedent '{noun}' supplies gender/number, while the pronoun is {'the nominative subject' if unit==107 else 'the accusative object'} inside the relative clause.",'Complete the relative pronoun.'))
+            f"'{noun}' is {NOUN_TYPES[g]}. The relative pronoun is {role} inside its own clause, so use '{correct}'.",'Complete the relative pronoun.'))
     correct='dessen' if g in ('m','n') else 'deren'
     LESSONS.setdefault(111, []).append(question(f'Hier sehen wir {noun.replace("der ","den ",1) if g=="m" else noun}, ___ Beschreibung ich gelesen habe.',correct,
         ['deren' if correct=='dessen' else 'dessen','denen','dem'],
-        f"'{noun}' is {'masculine/neuter singular' if g in ('m','n') else 'feminine singular/plural'}, so relative possession uses '{correct}'. The case of Beschreibung does not change this choice.",'Choose the possessive relative pronoun.'))
+        f"'{noun}' is {NOUN_TYPES[g]}. Use '{correct}' to link the description back to '{noun}'.",'Choose the possessive relative pronoun.'))
 
 gaps(109,'dem|der|denen|den|die|das',"""
-Das ist der Kollege, ___ ich geholfen habe.|dem
-Das ist die Frau, ___ ich danke.|der
-Das sind die Kinder, ___ ich zuhöre.|denen
-Hier ist das Kind, ___ der Hund folgt.|dem
-Das ist der Arzt, ___ ich vertraue.|dem
-Die Nachbarin, ___ wir begegnet sind, ist nett.|der
-Die Gäste, ___ das Essen schmeckt, bleiben.|denen
-Das ist der Lehrer, ___ ich antworte.|dem
-Die Freundin, ___ das Buch gehört, kommt.|der
-Die Kollegen, ___ die Zeit fehlt, gehen.|denen
-Das ist der Mann, ___ die Jacke passt.|dem
-Das Mädchen, ___ ich gratuliere, freut sich.|dem
-Die Eltern, ___ ich schreibe, wohnen hier.|denen
-Die Leiterin, ___ wir zustimmen, erklärt weiter.|der
-Der Junge, ___ ich das Rad leihe, ist zwölf.|dem
-Die Kundin, ___ ich die Rechnung schicke, wartet.|der
-Die Teilnehmer, ___ der Kurs gefällt, kommen wieder.|denen
-Der Freund, ___ ich Bescheid sage, arbeitet noch.|dem
-Die Frau, ___ er das Paket bringt, wohnt oben.|der
-Die Menschen, ___ das hilft, sind dankbar.|denen
-""",{'dem':'The relative clause requires dative; masculine and neuter singular use dem.', 'der':'The relative clause requires dative; feminine singular uses der.', 'denen':'The relative clause requires dative; plural relative pronouns use denen, not den.', 'den':'Den is accusative masculine, not the required dative relative.', 'die':'Die is not a dative relative form.', 'das':'Das is nominative/accusative neuter, not dative.'})
+Das ist der Kollege, ___ ich geholfen habe.|dem|'der Kollege' is masculine singular. 'Helfen' takes the person helped in the dative. The dative relative pronoun is 'dem'.
+Das ist die Frau, ___ ich danke.|der|'die Frau' is feminine singular. 'Danken' takes the person thanked in the dative. The dative relative pronoun is 'der'.
+Das sind die Kinder, ___ ich zuhöre.|denen|'die Kinder' is plural. 'Zuhören' takes the person listened to in the dative. The dative relative pronoun is 'denen'.
+Hier ist das Kind, ___ der Hund folgt.|dem|'das Kind' is neuter singular. 'Folgen' takes the person followed in the dative. The dative relative pronoun is 'dem'.
+Das ist der Arzt, ___ ich vertraue.|dem|'der Arzt' is masculine singular. 'Vertrauen' takes the person trusted in the dative. The dative relative pronoun is 'dem'.
+Die Nachbarin, ___ wir begegnet sind, ist nett.|der|'die Nachbarin' is feminine singular. 'Begegnen' takes the person met in the dative. The dative relative pronoun is 'der'.
+Die Gäste, ___ das Essen schmeckt, bleiben.|denen|'die Gäste' is plural. 'Schmecken' takes the person tasting the food in the dative. The dative relative pronoun is 'denen'.
+Das ist der Lehrer, ___ ich antworte.|dem|'der Lehrer' is masculine singular. 'Antworten' takes the person addressed in the dative. The dative relative pronoun is 'dem'.
+Die Freundin, ___ das Buch gehört, kommt.|der|'die Freundin' is feminine singular. 'Gehören' takes the owner in the dative. The dative relative pronoun is 'der'.
+Die Kollegen, ___ die Zeit fehlt, gehen.|denen|'die Kollegen' is plural. 'Fehlen' takes the person who lacks something in the dative. The dative relative pronoun is 'denen'.
+Das ist der Mann, ___ die Jacke passt.|dem|'der Mann' is masculine singular. 'Passen' takes the person the clothing fits in the dative. The dative relative pronoun is 'dem'.
+Das Mädchen, ___ ich gratuliere, freut sich.|dem|'das Mädchen' is neuter singular. 'Gratulieren' takes the person congratulated in the dative. The dative relative pronoun is 'dem'.
+Die Eltern, ___ ich schreibe, wohnen hier.|denen|'die Eltern' is plural. 'Schreiben' takes the person written to in the dative. The dative relative pronoun is 'denen'.
+Die Leiterin, ___ wir zustimmen, erklärt weiter.|der|'die Leiterin' is feminine singular. 'Zustimmen' takes the person agreed with in the dative. The dative relative pronoun is 'der'.
+Der Junge, ___ ich das Rad leihe, ist zwölf.|dem|'der Junge' is masculine singular. The person receiving the loan is dative with 'leihen'. The dative relative pronoun is 'dem'.
+Die Kundin, ___ ich die Rechnung schicke, wartet.|der|'die Kundin' is feminine singular. The person receiving the bill is dative with 'schicken'. The dative relative pronoun is 'der'.
+Die Teilnehmer, ___ der Kurs gefällt, kommen wieder.|denen|'die Teilnehmer' is plural. 'Gefallen' takes the person who likes something in the dative. The dative relative pronoun is 'denen'.
+Der Freund, ___ ich Bescheid sage, arbeitet noch.|dem|'der Freund' is masculine singular. The person you notify with 'Bescheid sagen' is dative. The dative relative pronoun is 'dem'.
+Die Frau, ___ er das Paket bringt, wohnt oben.|der|'die Frau' is feminine singular. The person receiving the parcel is dative with 'bringen'. The dative relative pronoun is 'der'.
+Die Menschen, ___ das hilft, sind dankbar.|denen|'die Menschen' is plural. 'Helfen' takes the people helped in the dative. The dative relative pronoun is 'denen'.
+""")
 
 gaps(110,'mit dem|mit der|mit denen|für den|für die|auf den|auf die|in dem|in der|bei der|an dem|über den|über die|von dem|von der',"""
-Das ist der Kollege, ___ ich spreche. (sprechen mit)|mit dem
-Das ist die Frau, ___ ich arbeite. (arbeiten mit)|mit der
-Das sind die Leute, ___ ich reise. (reisen mit)|mit denen
-Das ist der Mann, ___ ich das Geschenk kaufe. (für)|für den
-Das sind die Kinder, ___ wir kochen. (für)|für die
-Hier ist der Bus, ___ wir warten. (warten auf)|auf den
-Das ist die Antwort, ___ ich warte. (auf)|auf die
-Das ist das Büro, ___ sie arbeitet. (in; Ort)|in dem
-Das ist die Wohnung, ___ wir leben. (in; Ort)|in der
-Die Firma, ___ sie arbeitet, ist klein. (bei)|bei der
-Das ist der Tag, ___ die Prüfung stattfindet. (an)|an dem
-Der Film, ___ wir sprechen, ist neu. (über)|über den
-Die Reise, ___ sie erzählt, war lang. (von)|von der
-Der Nachbar, ___ ich das weiß, wohnt hier. (von)|von dem
-Das sind die Fragen, ___ wir reden. (über)|über die
-Die Freundin, ___ ich telefoniere, kommt morgen. (mit)|mit der
-Das Haus, ___ er wohnt, ist alt. (in)|in dem
-Die Schule, ___ die Kinder lernen, ist neu. (in)|in der
-Das Kind, ___ ich spiele, ist müde. (mit)|mit dem
-Die Gäste, ___ ich gesprochen habe, sind nett. (mit)|mit denen
-""", "The preposition remains immediately before the relative pronoun; '{answer}' combines it with the gender/number and case required inside the relative clause.")
+Das ist der Kollege, ___ ich spreche. (sprechen mit)|mit dem|The preposition 'mit' takes the dative. 'der Kollege' is masculine singular, so the preposition and relative pronoun form 'mit dem'.
+Das ist die Frau, ___ ich arbeite. (arbeiten mit)|mit der|The preposition 'mit' takes the dative. 'die Frau' is feminine singular, so the preposition and relative pronoun form 'mit der'.
+Das sind die Leute, ___ ich reise. (reisen mit)|mit denen|The preposition 'mit' takes the dative. 'die Leute' is plural, so the preposition and relative pronoun form 'mit denen'.
+Das ist der Mann, ___ ich das Geschenk kaufe. (für)|für den|The preposition 'für' takes the accusative. 'der Mann' is masculine singular, so the preposition and relative pronoun form 'für den'.
+Das sind die Kinder, ___ wir kochen. (für)|für die|The preposition 'für' takes the accusative. 'die Kinder' is plural, so the preposition and relative pronoun form 'für die'.
+Hier ist der Bus, ___ wir warten. (warten auf)|auf den|In 'warten auf', 'auf' takes the accusative. 'der Bus' is masculine singular, so the preposition and relative pronoun form 'auf den'.
+Das ist die Antwort, ___ ich warte. (auf)|auf die|In 'warten auf', 'auf' takes the accusative. 'die Antwort' is feminine singular, so the preposition and relative pronoun form 'auf die'.
+Das ist das Büro, ___ sie arbeitet. (in; Ort)|in dem|'In' takes the dative for a location. 'das Büro' is neuter singular, so the preposition and relative pronoun form 'in dem'.
+Das ist die Wohnung, ___ wir leben. (in; Ort)|in der|'In' takes the dative for a location. 'die Wohnung' is feminine singular, so the preposition and relative pronoun form 'in der'.
+Die Firma, ___ sie arbeitet, ist klein. (bei)|bei der|The preposition 'bei' takes the dative. 'die Firma' is feminine singular, so the preposition and relative pronoun form 'bei der'.
+Das ist der Tag, ___ die Prüfung stattfindet. (an)|an dem|'An' takes the dative in this time expression. 'der Tag' is masculine singular, so the preposition and relative pronoun form 'an dem'.
+Der Film, ___ wir sprechen, ist neu. (über)|über den|In 'sprechen über', 'über' takes the accusative. 'der Film' is masculine singular, so the preposition and relative pronoun form 'über den'.
+Die Reise, ___ sie erzählt, war lang. (von)|von der|The preposition 'von' takes the dative. 'die Reise' is feminine singular, so the preposition and relative pronoun form 'von der'.
+Der Nachbar, ___ ich das weiß, wohnt hier. (von)|von dem|The preposition 'von' takes the dative. 'der Nachbar' is masculine singular, so the preposition and relative pronoun form 'von dem'.
+Das sind die Fragen, ___ wir reden. (über)|über die|In 'reden über', 'über' takes the accusative. 'die Fragen' is plural, so the preposition and relative pronoun form 'über die'.
+Die Freundin, ___ ich telefoniere, kommt morgen. (mit)|mit der|The preposition 'mit' takes the dative. 'die Freundin' is feminine singular, so the preposition and relative pronoun form 'mit der'.
+Das Haus, ___ er wohnt, ist alt. (in)|in dem|'In' takes the dative for a location. 'das Haus' is neuter singular, so the preposition and relative pronoun form 'in dem'.
+Die Schule, ___ die Kinder lernen, ist neu. (in)|in der|'In' takes the dative for a location. 'die Schule' is feminine singular, so the preposition and relative pronoun form 'in der'.
+Das Kind, ___ ich spiele, ist müde. (mit)|mit dem|The preposition 'mit' takes the dative. 'das Kind' is neuter singular, so the preposition and relative pronoun form 'mit dem'.
+Die Gäste, ___ ich gesprochen habe, sind nett. (mit)|mit denen|The preposition 'mit' takes the dative. 'die Gäste' is plural, so the preposition and relative pronoun form 'mit denen'.
+""")
 
 embedded = [
  ('Ich weiß, dass der Kurs, den du empfiehlst, morgen beginnt.','beginnt','empfiehlst'),
@@ -102,8 +103,13 @@ for verb,obj,acc,recipient,dat in transfers:
     for pronoun_before_noun in (True,False):
         correct=f'{dat} {obj}' if pronoun_before_noun else f'{acc} {dat}'
         wrong=[f'{obj} {dat}',f'{recipient} {acc}',f'{dat} {acc}'] if pronoun_before_noun else [f'{dat} {acc}',f'{recipient} {acc}',f'{dat} {obj}']
+        why = f"The dative pronoun '{dat}' replaces the recipient '{recipient}'. "
+        if pronoun_before_noun:
+            why += f"An unstressed pronoun comes before a full noun phrase here, so '{dat}' comes before the accusative object '{obj}'."
+        else:
+            why += f"The accusative pronoun '{acc}' replaces '{obj}'. With two unstressed object pronouns, accusative '{acc}' comes before dative '{dat}'."
         LESSONS.setdefault(113, []).append(question(f'Morgen {verb} ich ___. (Ersetze {recipient} durch {dat}'+(f'; {obj} bleibt ein Nomen.)' if pronoun_before_noun else f' und {obj} durch {acc}.)'),correct,wrong,
-            'In neutral order, an unstressed pronoun precedes a full noun object; with two unstressed pronouns, accusative precedes dative.','Choose the neutral order and make exactly the requested substitutions.'))
+            why,'Choose the neutral order and make exactly the requested substitutions.'))
 
 neg_scope={
  'person':('The person is corrected','Nicht immediately before the named person, followed by sondern, rejects that person as the relevant alternative.'),
@@ -317,9 +323,16 @@ Sie übersetzt den Text. (untrennbares übersetzen)|She translates the text.|She
 
 nouns=[('Sicherheit','die','-heit'),('Freiheit','die','-heit'),('Möglichkeit','die','-keit'),('Freundlichkeit','die','-keit'),('Freundschaft','die','-schaft'),('Gesellschaft','die','-schaft'),('Erlebnis','das','-nis'),('Ergebnis','das','-nis'),('Erlaubnis','die','-nis'),('Kenntnis','die','-nis'),('Eigentum','das','-tum'),('Reichtum','der','-tum'),('Lehrer','der','-er'),('Lehrerin','die','-erin'),('Fahrer','der','-er'),('Fahrerin','die','-erin'),('Entscheidung','die','-ung'),('Einladung','die','-ung'),('Bewegung','die','-ung'),('Wohnung','die','-ung')]
 for noun,article,suffix in nouns:
+    gender = {'der':'masculine','die':'feminine','das':'neuter'}[article]
+    if suffix in ('-nis','-tum'):
+        rule = f"Nouns ending in '{suffix}' can have different genders, so learn this one as '{article} {noun}'."
+    elif suffix == '-er':
+        rule = "Here '-er' forms a masculine noun for a person who carries out the activity."
+    else:
+        rule = f"The suffix '{suffix}' forms feminine nouns in this pattern."
     LESSONS.setdefault(122, []).append(question(f'Wortbildung: {noun} ({suffix}). Welcher Nominativartikel passt?',article,
         [x for x in ['der','die','das','den'] if x!=article],
-        f"The noun is '{article} {noun}'. Suffixes help predict gender, but -nis and -tum in particular have lexical exceptions.",'Choose the noun’s gender in nominative singular.'))
+        f"'{noun}' is {gender}, so its nominative singular article is '{article}'. {rule}",'Choose the noun’s gender in nominative singular.'))
 
 explicit(123,"""
 Das Wasser ist trinkbar. Was bedeutet trinkbar?|It can be drunk.|It contains much drink.|It has no water.|It must be thrown away.|-bar often describes a possible action: trinken → trinkbar.

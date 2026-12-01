@@ -32,9 +32,9 @@ The default database is `instance/practice.sqlite3`, relative to the app directo
 
 - Choose an existing profile or create one by name. Each browser remembers its selected profile. Switch profiles from the sidebar; different devices can choose different learners simultaneously.
 - Work through all **170 units** in syllabus order. Every unit contains a short German and English grammar goal, the original syllabus example, assigned vocabulary, and **20 multiple-choice questions with English explanations**: **3,400 questions** in total.
-- Click the small **EN** button beside a practice question to see its English translation in a popup. Translations work offline in unit practice and mistake review, before or after answering. Close the popup or press **Escape** to return to the question without changing progress.
+- Click the small **EN** button beside a practice question to see the English translation of the completed sentence. Translations work offline in unit practice and both review modes, before or after answering. Close the popup or press **Escape** to return to the question without changing progress.
 - Open **Grammar tutorial** on a unit's introduction, question/answer pages, or results to read its rules, sentence pattern, two German examples with English translations, and a common pitfall. All **170 tutorials** stay hidden until requested. In mistake review, the button follows the current question's unit. Close the tutorial or press **Escape** to return to the same question; reading it does not affect scores or progress.
-- Click an answer for immediate feedback and the correct answer. Use **Why this answer?** for a short English explanation. Other options remain clickable so you can explore them.
+- Click an answer for immediate feedback and the correct answer. Use **Why this answer?** to see how the grammar applies to the question and to read the completed German sentence for fill-in exercises. Other options remain clickable so you can explore them.
 - The **first choice per question per attempt** counts. Clicking another option afterward never changes the saved result. Progress saves after each answer; returning to a unit resumes the unfinished attempt.
 - Answer all 20 questions to complete a unit and unlock the next, regardless of score. No invented exam pass mark.
 - **My units** lists started and completed units with brief titles. Open a completed unit to retake it. Previous attempt history and the best completed score remain saved.
@@ -74,7 +74,7 @@ python3 tools/build_tutorials.py
 
 The builder checks that all 170 syllabus units have a tutorial. Tutorials load locally when requested and require no additional packages or services.
 
-English question translations are bundled in `data/question_translations.json`, keyed by question ID. Each entry stores the current German prompt in `de` and its translation in `en`. Keep blanks in the translation and retain German words when they are the subject of a grammar question or an exercise cue. When editing a prompt, update both fields in its translation entry; startup and content checks reject missing or stale translations. No translation service or model is needed to run the app.
+English question translations are bundled in `data/question_translations.json`, keyed by question ID. Each entry stores the German prompt with the correct option inserted in `de` and the complete English translation in `en`. Retain German words when the exercise asks about the words themselves. When editing a prompt or its correct option, verify both fields in its translation entry. Startup and content checks reject missing translations, English blanks, and stale German text.
 
 The original unit 1–20 question rows have six pipe-separated fields:
 

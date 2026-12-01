@@ -1,4 +1,4 @@
-from .core import gaps, meanings, explicit, LESSONS, question
+from .core import gaps, meanings, explicit, LESSONS, NOUN_TYPES, question
 
 weak = [('Kunde','Kunden'),('Kollege','Kollegen'),('Mensch','Menschen'),('Zeuge','Zeugen'),('Junge','Jungen'),('Student','Studenten'),('Polizist','Polizisten'),('Patient','Patienten'),('Nachbar','Nachbarn'),('Name','Namen')]
 for nom, oblique in weak:
@@ -8,119 +8,119 @@ for nom, oblique in weak:
             f"{nom} takes -(e)n outside nominative singular: '{oblique}'. Name has Namen in accusative/dative but Namens in genitive.", 'Complete the singular noun.'))
 
 gaps(52, 'Bekannter|Bekannte|Bekannten|Bekanntem|Neues|Neue|Neuen|Wichtiges|Wichtige|Wichtigen', """
-Ein ___ hat angerufen. (bekannt; Mann)|Bekannter
-Ich sehe einen ___. (bekannt; Mann)|Bekannten
-Mit einem ___ gehe ich spazieren. (bekannt; Mann)|Bekannten
-Eine ___ hilft mir. (bekannt; Frau)|Bekannte
-Ich treffe die ___. (bekannt; Frau)|Bekannte
-Mit der ___ spreche ich morgen. (bekannt; Frau)|Bekannten
-Die ___ sind schon da. (bekannt; Plural)|Bekannten
-Ich habe etwas ___ gelernt. (neu)|Neues
-Er hat nichts ___ erzählt. (neu)|Neues
-Sie berichtet von etwas ___. (neu; Dativ)|Neuem|After etwas in dative, the nominalized adjective has strong -em and is capitalized.
-Das ___ interessiert mich. (neu)|Neue
-Mit dem ___ bin ich zufrieden. (neu)|Neuen
-Ich möchte etwas ___ sagen. (wichtig)|Wichtiges
-Sie hat nichts ___ vergessen. (wichtig)|Wichtiges
-Das ___ steht am Ende. (wichtig)|Wichtige
-Mit dem ___ beginnen wir. (wichtig)|Wichtigen
-Der ___ wartet draußen. (bekannt; Mann)|Bekannte
-Die ___ arbeitet hier. (bekannt; Frau)|Bekannte
-Ich helfe den ___. (bekannt; Plural)|Bekannten
-Mein ___ kommt später. (bekannt; Mann)|Bekannter
-""", "The adjective replaces a noun and is capitalized; '{answer}' has the ending required by its determiner, gender and case.")
+Ein ___ hat angerufen. (bekannt; Mann)|Bekannter|The sentence refers to a male acquaintance. After 'ein' in masculine nominative, the ending is '-er'. The adjective acts as a noun and is capitalized, giving 'Bekannter'.
+Ich sehe einen ___. (bekannt; Mann)|Bekannten|The person you see is a male acquaintance. After 'einen' in masculine accusative, the ending is '-en'. The adjective acts as a noun and is capitalized, giving 'Bekannten'.
+Mit einem ___ gehe ich spazieren. (bekannt; Mann)|Bekannten|'Mit' takes dative. After masculine 'einem', the ending is '-en'. The adjective acts as a noun and is capitalized, giving 'Bekannten'.
+Eine ___ hilft mir. (bekannt; Frau)|Bekannte|The subject is a female acquaintance. After 'eine' in feminine nominative, the ending is '-e'. The adjective acts as a noun and is capitalized, giving 'Bekannte'.
+Ich treffe die ___. (bekannt; Frau)|Bekannte|The person you are meeting is a female acquaintance. After 'die' in feminine accusative, the ending is '-e'. The adjective acts as a noun and is capitalized, giving 'Bekannte'.
+Mit der ___ spreche ich morgen. (bekannt; Frau)|Bekannten|'Mit' takes dative. After feminine 'der', the ending is '-en'. The adjective acts as a noun and is capitalized, giving 'Bekannten'.
+Die ___ sind schon da. (bekannt; Plural)|Bekannten|Several acquaintances are the subject. After 'die' in nominative plural, the ending is '-en'. The adjective acts as a noun and is capitalized, giving 'Bekannten'.
+Ich habe etwas ___ gelernt. (neu)|Neues|The phrase means 'something new'. The neuter adjective after 'etwas' takes '-es' in the accusative. The adjective acts as a noun and is capitalized, giving 'Neues'.
+Er hat nichts ___ erzählt. (neu)|Neues|The phrase means 'nothing new'. The neuter adjective after 'nichts' takes '-es' in the accusative. The adjective acts as a noun and is capitalized, giving 'Neues'.
+Sie berichtet von etwas ___. (neu; Dativ)|Neuem|'Von' takes dative. The neuter adjective after 'etwas' takes '-em' in the dative. The adjective acts as a noun and is capitalized, giving 'Neuem'.
+Das ___ interessiert mich. (neu)|Neue|The new thing is the subject. After neuter nominative 'das', the ending is '-e'. The adjective acts as a noun and is capitalized, giving 'Neue'.
+Mit dem ___ bin ich zufrieden. (neu)|Neuen|'Mit' takes dative. After neuter 'dem', the ending is '-en'. The adjective acts as a noun and is capitalized, giving 'Neuen'.
+Ich möchte etwas ___ sagen. (wichtig)|Wichtiges|The phrase means 'something important'. The neuter adjective after 'etwas' takes '-es' in the accusative. The adjective acts as a noun and is capitalized, giving 'Wichtiges'.
+Sie hat nichts ___ vergessen. (wichtig)|Wichtiges|The phrase means 'nothing important'. The neuter adjective after 'nichts' takes '-es' in the accusative. The adjective acts as a noun and is capitalized, giving 'Wichtiges'.
+Das ___ steht am Ende. (wichtig)|Wichtige|The important thing is the subject. After neuter nominative 'das', the ending is '-e'. The adjective acts as a noun and is capitalized, giving 'Wichtige'.
+Mit dem ___ beginnen wir. (wichtig)|Wichtigen|'Mit' takes dative. After neuter 'dem', the ending is '-en'. The adjective acts as a noun and is capitalized, giving 'Wichtigen'.
+Der ___ wartet draußen. (bekannt; Mann)|Bekannte|The male acquaintance is the subject. After masculine nominative 'der', the ending is '-e'. The adjective acts as a noun and is capitalized, giving 'Bekannte'.
+Die ___ arbeitet hier. (bekannt; Frau)|Bekannte|The female acquaintance is the subject. After feminine nominative 'die', the ending is '-e'. The adjective acts as a noun and is capitalized, giving 'Bekannte'.
+Ich helfe den ___. (bekannt; Plural)|Bekannten|'Helfen' takes dative. After plural 'den', the ending is '-en'. The adjective acts as a noun and is capitalized, giving 'Bekannten'.
+Mein ___ kommt später. (bekannt; Mann)|Bekannter|The male acquaintance is the subject. After 'mein' in masculine nominative, the ending is '-er'. The adjective acts as a noun and is capitalized, giving 'Bekannter'.
+""")
 
 gaps(53, 'der|die|das|den|dem|denen|dieser|diese|dieses|diesen|diesem', """
-Siehst du den Mann? ___ kenne ich. (der-Pronomen)|Den|The pronoun is accusative masculine because it is the object of kenne; it is capitalized initially.
-Hier ist das Gerät. Mit ___ arbeite ich. (der-Pronomen)|dem
-Die Kollegin ist nett. ___ hilft uns. (der-Pronomen)|Die|The pronoun is a feminine nominative subject; capitalize at the start.
-Die Leute sind schon da. Mit ___ spreche ich. (der-Pronomen)|denen
-Der Zug kommt. ___ fährt nach Köln. (der-Pronomen)|Der|The pronoun refers to a masculine nominative subject.
-Das Buch ist spannend. ___ lese ich gerade. (der-Pronomen)|Das|The pronoun is neuter accusative, referring to das Buch.
-Die Tasche ist schön. ___ kaufe ich. (der-Pronomen)|Die|Feminine accusative uses die as a standalone demonstrative.
-Der Kollege wartet. Ich helfe ___. (der-Pronomen)|dem
-Die Frau ist hier. Ich danke ___. (der-Pronomen)|der
-Die Kinder spielen. Ich rufe ___. (der-Pronomen)|die
-Von den Mänteln nehme ich ___. (dies-; Singular)|diesen
-Welches Rad? Ich nehme ___. (dies-)|dieses
-Welche Tasche? Ich nehme ___. (dies-)|diese
-Welcher Bus fährt? ___ fährt zuerst. (dies-)|Dieser|Masculine nominative dies- takes -er, with initial capitalization.
-Mit welchem Wagen? Mit ___. (dies-)|diesem
-Mit welcher Frau? Mit ___. (dies-)|dieser
-Welche Kinder? Ich sehe ___. (dies-; Plural)|diese
-Welchen Gästen hilfst du? ___. (dies-; Dativ Plural)|Diesen|The dative plural standalone pronoun is diesen, capitalized as a sentence fragment.
-Das ist mein Plan. ___ gefällt mir. (der-Pronomen)|Der|Plan is masculine; the subject of gefällt is nominative der.
-Diese Geräte sind neu. Ich arbeite mit ___. (der-Pronomen)|denen
-""", "A standalone demonstrative takes the case of its role in its own clause; '{answer}' also matches the antecedent's gender and number.")
+Siehst du den Mann? ___ kenne ich. (der-Pronomen)|Den|'der Mann' is masculine singular. The demonstrative pronoun replaces it here, so the accusative form is 'Den'.
+Hier ist das Gerät. Mit ___ arbeite ich. (der-Pronomen)|dem|'das Gerät' is neuter singular. The demonstrative pronoun replaces it here, so the dative form is 'dem'.
+Die Kollegin ist nett. ___ hilft uns. (der-Pronomen)|Die|'die Kollegin' is feminine singular. The demonstrative pronoun replaces it here, so the nominative form is 'Die'.
+Die Leute sind schon da. Mit ___ spreche ich. (der-Pronomen)|denen|'die Leute' is plural. The demonstrative pronoun replaces it here, so the dative form is 'denen'.
+Der Zug kommt. ___ fährt nach Köln. (der-Pronomen)|Der|'der Zug' is masculine singular. The demonstrative pronoun replaces it here, so the nominative form is 'Der'.
+Das Buch ist spannend. ___ lese ich gerade. (der-Pronomen)|Das|'das Buch' is neuter singular. The demonstrative pronoun replaces it here, so the accusative form is 'Das'.
+Die Tasche ist schön. ___ kaufe ich. (der-Pronomen)|Die|'die Tasche' is feminine singular. The demonstrative pronoun replaces it here, so the accusative form is 'Die'.
+Der Kollege wartet. Ich helfe ___. (der-Pronomen)|dem|'der Kollege' is masculine singular. The demonstrative pronoun replaces it here, so the dative form is 'dem'.
+Die Frau ist hier. Ich danke ___. (der-Pronomen)|der|'die Frau' is feminine singular. The demonstrative pronoun replaces it here, so the dative form is 'der'.
+Die Kinder spielen. Ich rufe ___. (der-Pronomen)|die|'die Kinder' is plural. The demonstrative pronoun replaces it here, so the accusative form is 'die'.
+Von den Mänteln nehme ich ___. (dies-; Singular)|diesen|'der Mantel' is masculine singular. The demonstrative pronoun replaces it here, so the accusative form is 'diesen'.
+Welches Rad? Ich nehme ___. (dies-)|dieses|'das Rad' is neuter singular. The demonstrative pronoun replaces it here, so the accusative form is 'dieses'.
+Welche Tasche? Ich nehme ___. (dies-)|diese|'die Tasche' is feminine singular. The demonstrative pronoun replaces it here, so the accusative form is 'diese'.
+Welcher Bus fährt? ___ fährt zuerst. (dies-)|Dieser|'der Bus' is masculine singular. The demonstrative pronoun replaces it here, so the nominative form is 'Dieser'.
+Mit welchem Wagen? Mit ___. (dies-)|diesem|'der Wagen' is masculine singular. The demonstrative pronoun replaces it here, so the dative form is 'diesem'.
+Mit welcher Frau? Mit ___. (dies-)|dieser|'die Frau' is feminine singular. The demonstrative pronoun replaces it here, so the dative form is 'dieser'.
+Welche Kinder? Ich sehe ___. (dies-; Plural)|diese|'die Kinder' is plural. The demonstrative pronoun replaces it here, so the accusative form is 'diese'.
+Welchen Gästen hilfst du? ___. (dies-; Dativ Plural)|Diesen|'die Gäste' is plural. The demonstrative pronoun replaces it here, so the dative form is 'Diesen'.
+Das ist mein Plan. ___ gefällt mir. (der-Pronomen)|Der|'der Plan' is masculine singular. The demonstrative pronoun replaces it here, so the nominative form is 'Der'.
+Diese Geräte sind neu. Ich arbeite mit ___. (der-Pronomen)|denen|'die Geräte' is plural. The demonstrative pronoun replaces it here, so the dative form is 'denen'.
+""")
 
 gaps(54, 'meiner|meine|meines|meinen|meinem|deiner|deine|deines|deinen|deinem', """
-Ist das dein Mantel? Ja, das ist ___. (mein; Nominativ)|meiner
-Ist das deine Tasche? Ja, das ist ___. (mein)|meine
-Ist das dein Buch? Ja, das ist ___. (mein; volle Form)|meines
-Sind das deine Schuhe? Ja, das sind ___. (mein)|meine
-Welchen Stift nehme ich? Nimm ___. (mein)|meinen
-Mit welchem Rad fährst du? Mit ___. (mein)|meinem
-Mit welcher Tasche reist du? Mit ___. (mein)|meiner
-Mit welchen Schuhen gehst du? Mit ___. (mein)|meinen
-Dieser Mantel ist nicht meiner, sondern ___. (dein; Nominativ)|deiner
-Diese Tasche ist nicht meine, sondern ___. (dein)|deine
-Dieses Buch ist nicht meines, sondern ___. (dein; volle Form)|deines
-Diese Schlüssel sind nicht meine, sondern ___. (dein)|deine
-Welchen Wagen nimmt er? Er nimmt ___. (dein)|deinen
-Mit welchem Werkzeug arbeitet sie? Mit ___. (dein)|deinem
-Mit welcher Kamera fotografierst du? Mit ___. (dein)|deiner
-Mit welchen Freunden kommst du? Mit ___. (dein)|deinen
-Dein Schlüssel ist hier; ___ liegt zu Hause. (mein; Nominativ)|meiner
-Deine Wohnung ist hell; ___ ist dunkel. (mein)|meine
-Dein Zimmer ist groß; ___ ist klein. (mein; volle Form)|meines
-Du nimmst deinen Laptop, ich nehme ___. (mein; Akkusativ)|meinen
-""", "When the noun is omitted, the possessive pronoun carries a full gender/case ending: '{answer}'.")
+Ist das dein Mantel? Ja, das ist ___. (mein; Nominativ)|meiner|'der Mantel' is masculine singular. The possessive pronoun replaces it here, so the nominative form is 'meiner'.
+Ist das deine Tasche? Ja, das ist ___. (mein)|meine|'die Tasche' is feminine singular. The possessive pronoun replaces it here, so the nominative form is 'meine'.
+Ist das dein Buch? Ja, das ist ___. (mein; volle Form)|meines|'das Buch' is neuter singular. The possessive pronoun replaces it here, so the nominative form is 'meines'.
+Sind das deine Schuhe? Ja, das sind ___. (mein)|meine|'die Schuhe' is plural. The possessive pronoun replaces it here, so the nominative form is 'meine'.
+Welchen Stift nehme ich? Nimm ___. (mein)|meinen|'der Stift' is masculine singular. The possessive pronoun replaces it here, so the accusative form is 'meinen'.
+Mit welchem Rad fährst du? Mit ___. (mein)|meinem|'das Rad' is neuter singular. The possessive pronoun replaces it here, so the dative form is 'meinem'.
+Mit welcher Tasche reist du? Mit ___. (mein)|meiner|'die Tasche' is feminine singular. The possessive pronoun replaces it here, so the dative form is 'meiner'.
+Mit welchen Schuhen gehst du? Mit ___. (mein)|meinen|'die Schuhe' is plural. The possessive pronoun replaces it here, so the dative form is 'meinen'.
+Dieser Mantel ist nicht meiner, sondern ___. (dein; Nominativ)|deiner|'der Mantel' is masculine singular. The possessive pronoun replaces it here, so the nominative form is 'deiner'.
+Diese Tasche ist nicht meine, sondern ___. (dein)|deine|'die Tasche' is feminine singular. The possessive pronoun replaces it here, so the nominative form is 'deine'.
+Dieses Buch ist nicht meines, sondern ___. (dein; volle Form)|deines|'das Buch' is neuter singular. The possessive pronoun replaces it here, so the nominative form is 'deines'.
+Diese Schlüssel sind nicht meine, sondern ___. (dein)|deine|'die Schlüssel' is plural. The possessive pronoun replaces it here, so the nominative form is 'deine'.
+Welchen Wagen nimmt er? Er nimmt ___. (dein)|deinen|'der Wagen' is masculine singular. The possessive pronoun replaces it here, so the accusative form is 'deinen'.
+Mit welchem Werkzeug arbeitet sie? Mit ___. (dein)|deinem|'das Werkzeug' is neuter singular. The possessive pronoun replaces it here, so the dative form is 'deinem'.
+Mit welcher Kamera fotografierst du? Mit ___. (dein)|deiner|'die Kamera' is feminine singular. The possessive pronoun replaces it here, so the dative form is 'deiner'.
+Mit welchen Freunden kommst du? Mit ___. (dein)|deinen|'die Freunde' is plural. The possessive pronoun replaces it here, so the dative form is 'deinen'.
+Dein Schlüssel ist hier; ___ liegt zu Hause. (mein; Nominativ)|meiner|'der Schlüssel' is masculine singular. The possessive pronoun replaces it here, so the nominative form is 'meiner'.
+Deine Wohnung ist hell; ___ ist dunkel. (mein)|meine|'die Wohnung' is feminine singular. The possessive pronoun replaces it here, so the nominative form is 'meine'.
+Dein Zimmer ist groß; ___ ist klein. (mein; volle Form)|meines|'das Zimmer' is neuter singular. The possessive pronoun replaces it here, so the nominative form is 'meines'.
+Du nimmst deinen Laptop, ich nehme ___. (mein; Akkusativ)|meinen|'der Laptop' is masculine singular. The possessive pronoun replaces it here, so the accusative form is 'meinen'.
+""")
 
 gaps(55, 'derselbe|dieselbe|dasselbe|denselben|demselben|derselben|solche|solchen|jener|jenes', """
-Das ist genau ___ Mann wie gestern. (identische Person)|derselbe
-Wir besuchen ___ Schule wie früher. (identische Schule)|dieselbe
-Das ist ___ Auto wie gestern. (identisches Fahrzeug)|dasselbe
-Ich lese noch ___ Roman. (identisches Buch)|denselben
-Wir fahren mit ___ Zug wie unsere Freunde. (identischer Zug)|demselben
-Sie wohnt in ___ Wohnung wie früher. (identische Wohnung)|derselben
-Ich habe ___ Probleme noch nie gesehen. (diese Art von Problemen)|solche
-Mit ___ Aufgaben habe ich Erfahrung. (dieser Art)|solchen
-___ Mann dort drüben wartet schon. (jen-; Nominativ)|Jener|Jener points to a more distant masculine noun and is capitalized initially.
-___ Haus dort drüben ist alt. (jen-; Nominativ)|Jenes|Jenes is the neuter nominative form of the distal demonstrative.
-Wir haben ___ Lehrerin. (identische Person)|dieselbe
-Er benutzt immer ___ Werkzeug. (identisches Werkzeug)|dasselbe
-Ich spreche mit ___ Arzt wie du. (identische Person)|demselben
-Sie trägt ___ Mantel wie gestern. (identischer Mantel)|denselben
-Wir fahren zu ___ Freundin wie letzte Woche. (identische Person)|derselben
-___ Angebote sind selten. (Angebote dieser Art)|Solche|Solche introduces things of a particular type; it is capitalized initially.
-Mit ___ Geräten arbeiten wir nicht. (Geräte dieser Art)|solchen
-___ Bus kommt jeden Morgen. (identischer Bus)|Derselbe|Derselbe identifies the same individual masculine noun as subject.
-Ich gehe in ___ Geschäft wie du. (identisches Geschäft)|dasselbe
-Sie beantwortet ___ Frage noch einmal. (identische Frage)|dieselbe
-""", "The context requires identity, type or distal reference; '{answer}' also carries the noun's required gender and case ending.")
+Das ist genau ___ Mann wie gestern. (identische Person)|derselbe|The determiner identifies the exact same person or thing. 'der Mann' is masculine singular. The nominative form is 'derselbe'.
+Wir besuchen ___ Schule wie früher. (identische Schule)|dieselbe|The determiner identifies the exact same person or thing. 'die Schule' is feminine singular. The accusative form is 'dieselbe'.
+Das ist ___ Auto wie gestern. (identisches Fahrzeug)|dasselbe|The determiner identifies the exact same person or thing. 'das Auto' is neuter singular. The nominative form is 'dasselbe'.
+Ich lese noch ___ Roman. (identisches Buch)|denselben|The determiner identifies the exact same person or thing. 'der Roman' is masculine singular. The accusative form is 'denselben'.
+Wir fahren mit ___ Zug wie unsere Freunde. (identischer Zug)|demselben|The determiner identifies the exact same person or thing. 'der Zug' is masculine singular. The dative form is 'demselben'.
+Sie wohnt in ___ Wohnung wie früher. (identische Wohnung)|derselben|The determiner identifies the exact same person or thing. 'die Wohnung' is feminine singular. The dative form is 'derselben'.
+Ich habe ___ Probleme noch nie gesehen. (diese Art von Problemen)|solche|'Solch-' refers to things of that kind. 'die Probleme' is plural. The accusative form is 'solche'.
+Mit ___ Aufgaben habe ich Erfahrung. (dieser Art)|solchen|'Solch-' refers to things of that kind. 'die Aufgaben' is plural. The dative form is 'solchen'.
+___ Mann dort drüben wartet schon. (jen-; Nominativ)|Jener|'Jen-' points to something farther away. 'der Mann' is masculine singular. The nominative form is 'Jener'.
+___ Haus dort drüben ist alt. (jen-; Nominativ)|Jenes|'Jen-' points to something farther away. 'das Haus' is neuter singular. The nominative form is 'Jenes'.
+Wir haben ___ Lehrerin. (identische Person)|dieselbe|The determiner identifies the exact same person or thing. 'die Lehrerin' is feminine singular. The accusative form is 'dieselbe'.
+Er benutzt immer ___ Werkzeug. (identisches Werkzeug)|dasselbe|The determiner identifies the exact same person or thing. 'das Werkzeug' is neuter singular. The accusative form is 'dasselbe'.
+Ich spreche mit ___ Arzt wie du. (identische Person)|demselben|The determiner identifies the exact same person or thing. 'der Arzt' is masculine singular. The dative form is 'demselben'.
+Sie trägt ___ Mantel wie gestern. (identischer Mantel)|denselben|The determiner identifies the exact same person or thing. 'der Mantel' is masculine singular. The accusative form is 'denselben'.
+Wir fahren zu ___ Freundin wie letzte Woche. (identische Person)|derselben|The determiner identifies the exact same person or thing. 'die Freundin' is feminine singular. The dative form is 'derselben'.
+___ Angebote sind selten. (Angebote dieser Art)|Solche|'Solch-' refers to things of that kind. 'die Angebote' is plural. The nominative form is 'Solche'.
+Mit ___ Geräten arbeiten wir nicht. (Geräte dieser Art)|solchen|'Solch-' refers to things of that kind. 'die Geräte' is plural. The dative form is 'solchen'.
+___ Bus kommt jeden Morgen. (identischer Bus)|Derselbe|The determiner identifies the exact same person or thing. 'der Bus' is masculine singular. The nominative form is 'Derselbe'.
+Ich gehe in ___ Geschäft wie du. (identisches Geschäft)|dasselbe|The determiner identifies the exact same person or thing. 'das Geschäft' is neuter singular. The accusative form is 'dasselbe'.
+Sie beantwortet ___ Frage noch einmal. (identische Frage)|dieselbe|The determiner identifies the exact same person or thing. 'die Frage' is feminine singular. The accusative form is 'dieselbe'.
+""")
 
 gaps(56, 'jeder|jede|jedes|jeden|jedem|einige|einigen|mehrere|mehreren|viele|vielen|wenige|wenigen', """
-___ Teilnehmer erhält ein Blatt. (jeder; Singular)|Jeder|Jeder takes masculine nominative and a singular verb.
-Ich spreche mit ___ Teilnehmer. (jeder; Singular)|jedem
-Wir begrüßen ___ Gast. (jeder; Singular)|jeden
-___ Frau erhält eine Einladung. (jeder)|Jede|Feminine nominative uses jede and a singular verb.
-___ Kind bekommt ein Buch. (jeder)|Jedes|Neuter nominative uses jedes and a singular verb.
-___ Teilnehmer fehlen. (einige; Nominativ)|Einige|Einige is plural and agrees with fehlen.
-Ich helfe ___ Teilnehmern. (einige)|einigen
-Wir bekommen ___ Hinweise. (mehrere; Akkusativ)|mehrere
-Mit ___ Kollegen sprechen wir. (mehrere)|mehreren
-Es gibt ___ freie Plätze. (viele)|viele
-Mit ___ Gästen wird es eng. (viele)|vielen
-Nur ___ Antworten sind falsch. (wenige)|wenige
-Mit ___ Worten erklärt er alles. (wenige)|wenigen
-___ Aufgabe ist wichtig. (jeder)|Jede|Jede is feminine singular, so the verb is singular ist.
-Wir prüfen ___ Antrag. (jeder)|jeden
-Das hilft ___ Kind. (jeder)|jedem
-Sie liest ___ Bücher. (einige)|einige
-Er hat mit ___ Bewerbern gesprochen. (mehrere)|mehreren
-___ Schüler lernen hier. (viele)|Viele|Viele introduces a plural subject and takes the plural verb lernen.
-___ Geld reicht nicht. (wenig; nicht zählbar)|Wenig|Before uncountable neuter Geld in this phrase, use uninflected wenig, capitalized initially.
-""", "The quantifier '{answer}' matches the stated number and the case required by the sentence; jeder selects singular, while einige/mehrere select plural.")
+___ Teilnehmer erhält ein Blatt. (jeder; Singular)|Jeder|'der Teilnehmer' is masculine singular. In the nominative, the quantifier takes the form 'Jeder'.
+Ich spreche mit ___ Teilnehmer. (jeder; Singular)|jedem|'der Teilnehmer' is masculine singular. In the dative, the quantifier takes the form 'jedem'.
+Wir begrüßen ___ Gast. (jeder; Singular)|jeden|'der Gast' is masculine singular. In the accusative, the quantifier takes the form 'jeden'.
+___ Frau erhält eine Einladung. (jeder)|Jede|'die Frau' is feminine singular. In the nominative, the quantifier takes the form 'Jede'.
+___ Kind bekommt ein Buch. (jeder)|Jedes|'das Kind' is neuter singular. In the nominative, the quantifier takes the form 'Jedes'.
+___ Teilnehmer fehlen. (einige; Nominativ)|Einige|'die Teilnehmer' is plural. In the nominative, the quantifier takes the form 'Einige'.
+Ich helfe ___ Teilnehmern. (einige)|einigen|'die Teilnehmer' is plural. In the dative, the quantifier takes the form 'einigen'.
+Wir bekommen ___ Hinweise. (mehrere; Akkusativ)|mehrere|'die Hinweise' is plural. In the accusative, the quantifier takes the form 'mehrere'.
+Mit ___ Kollegen sprechen wir. (mehrere)|mehreren|'die Kollegen' is plural. In the dative, the quantifier takes the form 'mehreren'.
+Es gibt ___ freie Plätze. (viele)|viele|'die Plätze' is plural. In the accusative, the quantifier takes the form 'viele'.
+Mit ___ Gästen wird es eng. (viele)|vielen|'die Gäste' is plural. In the dative, the quantifier takes the form 'vielen'.
+Nur ___ Antworten sind falsch. (wenige)|wenige|'die Antworten' is plural. In the nominative, the quantifier takes the form 'wenige'.
+Mit ___ Worten erklärt er alles. (wenige)|wenigen|'die Worte' is plural. In the dative, the quantifier takes the form 'wenigen'.
+___ Aufgabe ist wichtig. (jeder)|Jede|'die Aufgabe' is feminine singular. In the nominative, the quantifier takes the form 'Jede'.
+Wir prüfen ___ Antrag. (jeder)|jeden|'der Antrag' is masculine singular. In the accusative, the quantifier takes the form 'jeden'.
+Das hilft ___ Kind. (jeder)|jedem|'das Kind' is neuter singular. In the dative, the quantifier takes the form 'jedem'.
+Sie liest ___ Bücher. (einige)|einige|'die Bücher' is plural. In the accusative, the quantifier takes the form 'einige'.
+Er hat mit ___ Bewerbern gesprochen. (mehrere)|mehreren|'die Bewerber' is plural. In the dative, the quantifier takes the form 'mehreren'.
+___ Schüler lernen hier. (viele)|Viele|'die Schüler' is plural. In the nominative, the quantifier takes the form 'Viele'.
+___ Geld reicht nicht. (wenig; nicht zählbar)|Wenig|'Das Geld' is an uncountable neuter noun here. Use the uninflected quantity word 'wenig' and capitalize it at the start of the sentence.
+""")
 
 gaps(57, 'irgendjemand|irgendjemanden|irgendjemandem|irgendetwas|irgendwo|irgendwann|irgendwie|irgendein|irgendeine|irgendeinen', """
 ___ hat angerufen; ich kenne die Person nicht.|Irgendjemand|Irgendjemand denotes an unspecified person as subject, capitalized initially.
@@ -191,27 +191,27 @@ for sentence, full, basic, attr in attribute_examples:
     LESSONS[59].append(question(sentence+f" Worauf bezieht sich das Attribut „{attr}“?",full.split()[1],["the finite verb only","the entire event as an adverbial","an unnamed object"],f"The postnominal attribute '{attr}' describes '{full.split()[1]}', rather than the whole event.",'Which noun does the attribute describe?'))
 
 gaps(60, 'ist|sind|hat|haben|dem|den|der|die|neuen|neue|neuer', """
-Die Tasche der beiden Gäste ___ verschwunden. (sein)|ist
-Die Kollegen meiner Schwester ___ freundlich. (sein)|sind
-Das Ergebnis der Prüfungen ___ wichtig. (sein)|ist
-Die Liste der Teilnehmer ___ auf dem Tisch. (sein)|ist
-Die Bücher des Lehrers ___ teuer. (sein)|sind
-Der Leiter der beiden Kurse ___ Zeit. (haben)|hat
-Die Mitglieder des Vereins ___ abgestimmt. (haben)|haben
-Das Auto meiner Eltern ___ kaputt. (sein)|ist
-Die Schlüssel des Büros ___ weg. (sein)|sind
-Die Tür der beiden Räume ___ offen. (sein)|ist
-Mit ___ beiden neuen Kollegen meiner Schwester arbeite ich. (Dativ Plural)|den
-Bei ___ neuen Leiterin des Teams bin ich. (Dativ)|der
-Mit ___ alten Gerät meines Bruders arbeite ich. (Dativ)|dem
-Die ___ Kollegen meiner Schwester kommen. (neu; Plural)|neuen
-Ein ___ Kollege meiner Schwester kommt. (neu)|neuer
-Die ___ Kollegin meines Bruders kommt. (neu)|neue
-Der Sohn meiner Nachbarn ___ hier. (sein)|ist
-Die Wohnungen des Besitzers ___ hell. (sein)|sind
-Das Ende der langen Gespräche ___ erreicht. (sein)|ist
-Die Freunde des neuen Kollegen ___ eingeladen. (sein)|sind
-""", "Agreement follows the head noun, not the nearer genitive attribute; '{answer}' matches the head's number or the phrase's required case/ending.")
+Die Tasche der beiden Gäste ___ verschwunden. (sein)|ist|The subject's head noun is the singular 'Tasche'. The phrase 'der beiden Gäste' identifies the owners, so the verb agrees with 'Tasche' and takes the form 'ist'.
+Die Kollegen meiner Schwester ___ freundlich. (sein)|sind|The subject's head noun is the plural 'Kollegen', so 'sein' takes the form 'sind'. 'Meiner Schwester' tells you whose colleagues they are.
+Das Ergebnis der Prüfungen ___ wichtig. (sein)|ist|The sentence is about one result. The singular head noun 'Ergebnis' controls agreement and takes 'ist'.
+Die Liste der Teilnehmer ___ auf dem Tisch. (sein)|ist|The subject refers to one list. The singular head noun 'Liste' takes 'ist', and 'der Teilnehmer' identifies who is on the list.
+Die Bücher des Lehrers ___ teuer. (sein)|sind|The subject refers to several books. The plural head noun 'Bücher' takes 'sind', and 'des Lehrers' identifies their owner.
+Der Leiter der beiden Kurse ___ Zeit. (haben)|hat|The subject refers to one person. The singular head noun 'Leiter' takes 'hat', and 'der beiden Kurse' identifies the courses he leads.
+Die Mitglieder des Vereins ___ abgestimmt. (haben)|haben|The people who voted are the members. The plural head noun 'Mitglieder' takes the auxiliary 'haben'.
+Das Auto meiner Eltern ___ kaputt. (sein)|ist|The thing that is broken is one car. The singular head noun 'Auto' takes 'ist', and 'meiner Eltern' identifies the owners.
+Die Schlüssel des Büros ___ weg. (sein)|sind|The things that are missing are the keys. The plural head noun 'Schlüssel' takes 'sind'.
+Die Tür der beiden Räume ___ offen. (sein)|ist|The thing that is open is one door. The singular head noun 'Tür' takes 'ist'.
+Mit ___ beiden neuen Kollegen meiner Schwester arbeite ich. (Dativ Plural)|den|'Mit' takes the dative. The head noun 'Kollegen' is plural here, so the dative definite article is 'den'.
+Bei ___ neuen Leiterin des Teams bin ich. (Dativ)|der|'Bei' takes the dative. 'Die Leiterin' is feminine singular, so the dative definite article is 'der'.
+Mit ___ alten Gerät meines Bruders arbeite ich. (Dativ)|dem|'Mit' takes the dative. 'Das Gerät' is neuter singular, so the dative definite article is 'dem'.
+Die ___ Kollegen meiner Schwester kommen. (neu; Plural)|neuen|'Kollegen' is the plural subject. After 'die' in the nominative plural, the adjective takes '-en', giving 'neuen'.
+Ein ___ Kollege meiner Schwester kommt. (neu)|neuer|'Der Kollege' is the masculine singular subject. After 'ein' in the nominative masculine, the adjective supplies '-er', giving 'neuer'.
+Die ___ Kollegin meines Bruders kommt. (neu)|neue|'Die Kollegin' is the feminine singular subject. After 'die' in the nominative singular, the adjective takes '-e', giving 'neue'.
+Der Sohn meiner Nachbarn ___ hier. (sein)|ist|The subject refers to one son. The singular head noun 'Sohn' takes 'ist', and 'meiner Nachbarn' identifies his parents.
+Die Wohnungen des Besitzers ___ hell. (sein)|sind|The sentence describes several apartments. The plural head noun 'Wohnungen' takes 'sind'.
+Das Ende der langen Gespräche ___ erreicht. (sein)|ist|The subject refers to one end point. The singular head noun 'Ende' takes 'ist'.
+Die Freunde des neuen Kollegen ___ eingeladen. (sein)|sind|The people invited are the friends. The plural head noun 'Freunde' takes 'sind'.
+""")
 
 focus_labels = {
  'only':('Exclusion of other alternatives', 'Nur limits the statement to its focused element; alternatives are excluded.'),
@@ -272,48 +272,50 @@ Ein Teil der Arbeit ist erledigt.|part
 """,quantity_labels,'Which quantity relation is expressed?')
 
 acc_frames = [
- ('Ich denke','an','den Termin','daran','woran'),
- ('Wir warten','auf','die Antwort','darauf','worauf'),
- ('Sie bewirbt sich','um','die Stelle','darum','worum'),
- ('Er spricht','über','das Problem','darüber','worüber'),
- ('Ich freue mich','auf','die Reise morgen','darauf','worauf'),
- ('Wir freuen uns','über','das Geschenk hier','darüber','worüber'),
- ('Sie interessiert sich','für','den Kurs','dafür','wofür'),
- ('Er kümmert sich','um','die Reparatur','darum','worum'),
- ('Ich erinnere mich','an','den Urlaub','daran','woran'),
- ('Wir bitten','um','eine Auskunft','darum','worum'),
- ('Sie antwortet','auf','die Frage','darauf','worauf'),
- ('Er verzichtet','auf','das Auto','darauf','worauf'),
- ('Ich glaube','an','den Erfolg','daran','woran'),
- ('Wir achten','auf','die Regeln','darauf','worauf'),
- ('Sie beschwert sich','über','den Lärm','darüber','worüber'),
- ('Er entscheidet sich','für','das Angebot','dafür','wofür'),
- ('Ich bereite mich','auf','die Prüfung vor','darauf','worauf'),
- ('Wir diskutieren','über','den Plan','darüber','worüber'),
- ('Sie sorgt','für','die Verpflegung','dafür','wofür'),
- ('Er kämpft','gegen','das Verbot','dagegen','wogegen'),
+ ('Ich denke','an','den Termin','daran','woran','m'),
+ ('Wir warten','auf','die Antwort','darauf','worauf','f'),
+ ('Sie bewirbt sich','um','die Stelle','darum','worum','f'),
+ ('Er spricht','über','das Problem','darüber','worüber','n'),
+ ('Ich freue mich','auf','die Reise morgen','darauf','worauf','f'),
+ ('Wir freuen uns','über','das Geschenk hier','darüber','worüber','n'),
+ ('Sie interessiert sich','für','den Kurs','dafür','wofür','m'),
+ ('Er kümmert sich','um','die Reparatur','darum','worum','f'),
+ ('Ich erinnere mich','an','den Urlaub','daran','woran','m'),
+ ('Wir bitten','um','eine Auskunft','darum','worum','f'),
+ ('Sie antwortet','auf','die Frage','darauf','worauf','f'),
+ ('Er verzichtet','auf','das Auto','darauf','worauf','n'),
+ ('Ich glaube','an','den Erfolg','daran','woran','m'),
+ ('Wir achten','auf','die Regeln','darauf','worauf','p'),
+ ('Sie beschwert sich','über','den Lärm','darüber','worüber','m'),
+ ('Er entscheidet sich','für','das Angebot','dafür','wofür','n'),
+ ('Ich bereite mich','auf','die Prüfung vor','darauf','worauf','f'),
+ ('Wir diskutieren','über','den Plan','darüber','worüber','m'),
+ ('Sie sorgt','für','die Verpflegung','dafür','wofür','f'),
+ ('Er kämpft','gegen','das Verbot','dagegen','wogegen','n'),
 ]
-for start, prep, obj, da, wo in acc_frames:
+for start, prep, obj, da, wo, gender in acc_frames:
     article,rest=obj.split(' ',1)
     choices=['den','die','das','dem','der','des'] if article in ('den','die','das') else ['eine','einen','einem','einer']
     kind='bestimmter Artikel' if article in ('den','die','das') else 'ein-Artikel'
+    article_type = 'indefinite' if article.startswith('ein') else 'definite'
+    noun = rest.split()[0]
     LESSONS.setdefault(63, []).append(question(f'{start} {prep} ___ {rest}. ({kind})',article,
         [x for x in choices if x!=article][:3],
-        f"This fixed '{prep}' frame takes accusative; '{article}' matches the stated definite/indefinite noun phrase.",'Complete the required accusative article.'))
+        f"Here '{prep}' introduces an accusative complement. '{noun}' is {NOUN_TYPES[gender]}, so the {article_type} article is '{article}'.",'Complete the required accusative article.'))
 
 dat_frames = [
- ('Ich nehme','an','einer Weiterbildung teil'),('Wir sprechen','mit','der Leiterin'),
- ('Die Gruppe besteht','aus','zehn Personen'),('Er erzählt','von','seiner Reise'),
- ('Ich frage','nach','dem Weg'),('Wir gehören','zu','diesem Team'),
- ('Sie träumt','von','einem Haus'),('Das hängt','von','der Entscheidung ab'),
- ('Ich rechne','mit','einer Antwort'),('Wir beginnen','mit','der Arbeit'),
- ('Sie leidet','an','einer Krankheit'),('Er leidet','unter','dem Lärm'),
- ('Ich zweifle','an','der Erklärung'),('Wir gratulieren','zu','deinem Erfolg'),
- ('Sie arbeitet','an','einem Projekt'),('Er warnt','vor','dem Gewitter'),
- ('Ich entschuldige mich','bei','der Kollegin'),('Wir verabschieden uns','von','den Gästen'),
- ('Sie erholt sich','von','der Operation'),('Er beschäftigt sich','mit','der Grammatik'),
+ ('Ich nehme','an','einer Weiterbildung teil','f'),('Wir sprechen','mit','der Leiterin','f'),
+ ('Die Gruppe besteht','aus','zehn Personen','p'),('Er erzählt','von','seiner Reise','f'),
+ ('Ich frage','nach','dem Weg','m'),('Wir gehören','zu','diesem Team','n'),
+ ('Sie träumt','von','einem Haus','n'),('Das hängt','von','der Entscheidung ab','f'),
+ ('Ich rechne','mit','einer Antwort','f'),('Wir beginnen','mit','der Arbeit','f'),
+ ('Sie leidet','an','einer Krankheit','f'),('Er leidet','unter','dem Lärm','m'),
+ ('Ich zweifle','an','der Erklärung','f'),('Wir gratulieren','zu','deinem Erfolg','m'),
+ ('Sie arbeitet','an','einem Projekt','n'),('Er warnt','vor','dem Gewitter','n'),
+ ('Ich entschuldige mich','bei','der Kollegin','f'),('Wir verabschieden uns','von','den Gästen','p'),
+ ('Sie erholt sich','von','der Operation','f'),('Er beschäftigt sich','mit','der Grammatik','f'),
 ]
-for start, prep, obj in dat_frames:
+for start, prep, obj, gender in dat_frames:
     article,rest=obj.split(' ',1)
     if article=='zehn':
         LESSONS.setdefault(64, []).append(question(f'{start} ___ {obj}.',prep,['mit','von','nach'],
@@ -321,14 +323,18 @@ for start, prep, obj in dat_frames:
     else:
         if article in ('dem','der','den'):
             choices=['dem','der','den','die','das','des']; kind='bestimmter Artikel'
+            determiner = 'definite article'
         elif article in ('einem','einer'):
             choices=['einem','einer','einen','eine']; kind='ein-Artikel'
+            determiner = 'indefinite article'
         else:
             root=next(x for x in ['dies','dein','sein','mein','unser','euer','ihr'] if article.startswith(x))
             choices=[root+e for e in ['em','er','en','e']]; kind=root+'-Artikel'
+            determiner = f"'{root}-' determiner"
+        noun = rest.split()[0]
         LESSONS.setdefault(64, []).append(question(f'{start} {prep} ___ {rest}. ({kind})',article,
             [x for x in choices if x!=article][:3],
-            f"This verb uses '{prep}' with a dative complement; '{article}' matches the noun's gender/number and determiner type.",'Complete the required dative determiner.'))
+            f"Here '{prep}' introduces a dative complement. '{noun}' is {NOUN_TYPES[gender]}, so the {determiner} is '{article}'.",'Complete the required dative determiner.'))
 
 two_frames = [
  ('Ich bedanke mich','bei meiner Kollegin','für die Hilfe'),
@@ -400,7 +406,7 @@ for sentence, answer in person_questions:
         [f'{prep} {other}',f'Wo{prep.lower()}', 'Was'],
         f"For a person, keep '{prep.lower()}' and use {'dative wem' if pronoun=='wem' else 'accusative wen'} rather than a wo-compound.",'Choose the personal prepositional question.'))
 
-for start, prep, obj, da, wo in acc_frames:
+for start, prep, obj, da, wo, _ in acc_frames:
     # Keep separable vor outside the replaced prepositional object.
     tail = ' vor' if start == 'Ich bereite mich' else ''
     full = f'{start} {prep} {obj}.'

@@ -21,11 +21,14 @@ for unit_id, (title, goal_en, goal_de) in UNIT_DETAILS.items():
     UNITS[unit_id].update(title=title, goal_en=goal_en, goal_de=goal_de)
 QUESTIONS = {q["id"]: q for questions in QUESTION_BANK.values() for q in questions}
 TRANSLATIONS = json.loads((ROOT / "data" / "question_translations.json").read_text(encoding="utf-8"))
-if set(TRANSLATIONS) != set(QUESTIONS) or any(
-    t["de"] != QUESTIONS[qid]["prompt"] or not isinstance(t["en"], str) or not t["en"].strip()
-    for qid, t in TRANSLATIONS.items()
-):
-    raise ValueError("Every question must have an English translation matching its current prompt.")
+if set(TRANSLATIONS) != set(QUESTIONS):
+    raise ValueError("Every question must have an English translation.")
+for qid, translation in TRANSLATIONS.items():
+    question = QUESTIONS[qid]
+    completed = question["prompt"].replace("___", question["options"][question["correct_index"]])
+    english = translation["en"]
+    if translation["de"] != completed or not isinstance(english, str) or not english.strip() or "___" in english:
+        raise ValueError(f"{qid} needs an English translation matching the completed German text.")
 TUTORIALS = {tutorial["unit_id"]: tutorial for tutorial in json.loads(
     (ROOT / "data" / "tutorials.json").read_text(encoding="utf-8"))}
 if set(TUTORIALS) != set(UNITS):

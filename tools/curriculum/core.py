@@ -2,6 +2,7 @@
 import random
 
 LESSONS = {}
+NOUN_TYPES = {'m': 'masculine singular', 'f': 'feminine singular', 'n': 'neuter singular', 'p': 'plural'}
 
 
 def question(prompt, correct, wrong, explanation, instruction="Choose the correct answer."):
@@ -13,8 +14,8 @@ def question(prompt, correct, wrong, explanation, instruction="Choose the correc
     return dict(prompt=prompt, options=options, correct_index=0, explanation=explanation, instruction=instruction)
 
 
-def gaps(unit, choices, text, reasons):
-    """Rows contain a sentence, its answer, and optionally a specific explanation."""
+def gaps(unit, choices, text, reasons=""):
+    """Rows without a specific explanation use the supplied fallback reasons."""
     questions = LESSONS.setdefault(unit, [])
     for line in text.strip().splitlines():
         row = [x.strip() for x in line.split("|")]

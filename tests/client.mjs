@@ -68,7 +68,7 @@ const unit = {id: 1, title: 'Perfekt mit haben', stage: 'A2', completed: false, 
 const fixtureDashboard = {user: {id: 1, name: '<img src=x onerror=alert(1)>'}, units: [unit], next_unit: 1, completed: 0, prepared: 170, syllabus_total: 170, attempts: 0, correct: 0, mistakes: 0, active_review: null, answered_questions: 0, active_review_all: null};
 const fixturePractice = {id: 'test-run', mode: 'unit', unit, completed: false, questions: [1, 2].map(i => ({
   id: 'q' + i, unit_id: 1, instruction: 'Complete the sentence.', prompt: i === 1 ? 'Ich ___ gearbeitet.' : 'Ich ___ gelernt.',
-  translation_en: i === 1 ? 'I ___ worked.' : 'I ___ studied. <img src=x onerror=alert(1)>',
+  translation_en: i === 1 ? 'I have worked.' : 'I have studied. <img src=x onerror=alert(1)>',
   options: ['habe', 'bin', 'ist', 'sind'], answer: null,
 }))};
 const saved = new Map();
@@ -150,7 +150,7 @@ const translationTrigger = document.querySelector('#show-translation');
 const beforeTranslationCalls = calls.length;
 await translationTrigger.trigger();
 assert.equal(document.querySelector('#translation-dialog').open, true);
-assert.match(html, /lang="en">I ___ worked\./);
+assert.match(html, /lang="en">I have worked\./);
 await document.querySelector('#close-translation').trigger();
 assert.equal(document.querySelector('#translation-dialog').open, false);
 assert.equal(translationTrigger.focused, true);
@@ -170,6 +170,7 @@ assert.match(html, /Correct answer: <b lang="de">habe/);
 assert.match(html, /Your first choice was saved for review/);
 assert.equal(document.querySelector('#next-question').disabled, false);
 await document.querySelector('#explain').trigger();
+assert.match(html, /lang="de">Ich <strong>habe<\/strong> gearbeitet\.<\/p>/);
 assert.match(html, /Arbeiten uses haben/);
 const answeredPage = html;
 const savedAnswer = run('JSON.stringify(practice.questions[0].answer)');
@@ -195,7 +196,7 @@ await document.querySelector('#next-question').trigger();
 assert.match(html, /Question <strong>2<\/strong> of 2/);
 assert.equal(document.querySelector('#translation-dialog').open, false);
 await document.querySelector('#show-translation').trigger();
-assert.match(html, /I ___ studied\. &lt;img src=x onerror=alert\(1\)&gt;/);
+assert.match(html, /I have studied\. &lt;img src=x onerror=alert\(1\)&gt;/);
 assert.doesNotMatch(html, /<img src=x/);
 await document.querySelector('#close-translation').trigger();
 assert.doesNotMatch(html, /Arbeiten uses haben/);
@@ -269,7 +270,7 @@ assert.match(document.querySelector('#tutorial-content').innerHTML, /Tutorial 1/
 run('questionIndex = 1; renderPractice()');
 await document.querySelector('#show-translation').trigger();
 assert.equal(document.querySelector('#translation-dialog').open, true);
-assert.match(html, /I ___ studied/);
+assert.match(html, /I have studied/);
 assert.equal(run('practice.questions[1].answer'), null);
 await document.querySelector('#close-translation').trigger();
 assert.equal(document.querySelector('#tutorial-dialog').open, false);

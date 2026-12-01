@@ -116,6 +116,7 @@ class AppTests(unittest.TestCase):
     def test_translations_in_practice_and_review_preserve_progress(self):
         practice = self.start(self.alice)
         before = self.alice.get("me")
+        self.assertEqual(practice["questions"][0]["translation_en"], "I have checked the contract.")
         for question in practice["questions"]:
             self.assertEqual(question["translation_en"], TRANSLATIONS[question["id"]]["en"])
             self.assertIsNone(question["answer"])
@@ -365,14 +366,28 @@ class AppTests(unittest.TestCase):
 
 
 class ContentTests(unittest.TestCase):
-    def test_translations_cover_current_questions_and_preserve_blanks(self):
+    def test_translations_cover_all_completed_questions(self):
         self.assertEqual(set(TRANSLATIONS), set(QUESTIONS))
         for qid, question in QUESTIONS.items():
             translation = TRANSLATIONS[qid]
-            self.assertEqual(translation["de"], question["prompt"])
+            correct = question["options"][question["correct_index"]]
+            self.assertEqual(translation["de"], question["prompt"].replace("___", correct), qid)
             self.assertTrue(translation["en"].strip(), qid)
-            self.assertEqual(translation["en"].count("___"), question["prompt"].count("___"), qid)
+            self.assertNotIn("___", translation["en"], qid)
             self.assertNotIn("XYZ", translation["en"], qid)
+
+    def test_declension_explanations_name_the_specific_noun_type_and_case(self):
+        examples = (
+            ("u021-q01", "der Park", "masculine singular", "accusative", "den"),
+            ("u022-q01", "das Büro", "neuter singular", "dative", "dem"),
+            ("u064-q01", "Weiterbildung", "feminine singular", "dative", "einer"),
+            ("u109-q03", "die Kinder", "plural", "dative", "denen"),
+        )
+        for qid, noun, noun_type, case, answer in examples:
+            with self.subTest(question=qid):
+                explanation = QUESTIONS[qid]["explanation"]
+                for detail in (f"'{noun}'", noun_type, case, f"'{answer}'"):
+                    self.assertIn(detail, explanation)
 
     def test_all_tutorials_are_complete_and_individual(self):
         self.assertEqual(sorted(TUTORIALS), list(range(1, 171)))
